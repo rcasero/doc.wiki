@@ -30,7 +30,7 @@
 
 1. Boot the laptop with the USB stick (you need to press F12 while booting, and then select the USB stick from the BIOS menu)
 
-1. Launch Ubuntu Live
+1. Launch Ubuntu Live with "Try Ubuntu without installing"
 
 1. Click on "Install Ubuntu 16.04.1 LTS" to start installation
 
@@ -40,4 +40,6 @@
 
 1. Select "Install third-party software for graphic and Wi-Fi hardware, Flash, MP3 and other media"
 
-1. Check "Turn off Secure Boot" and enter a password
+1. Check "Turn off Secure Boot" and enter a password that you'll need later
+
+1. In "Installation Type" select "Something else"
