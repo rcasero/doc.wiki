@@ -2,7 +2,7 @@
 
 * [Dell Windows Recovery Image](http://www.dell.com/support/home/us/en/19/Drivers/OSISO/WT64A). Create Windows installation media for your Dell device
 
-## Prep work
+## Prep work with Windows
 
 1. Plug the power cord into the laptop
 
@@ -13,3 +13,31 @@
 1. Other driver updates
    * Graphics card: nVidia n17P-G0
 
+1. Change SATA Operation so that Ubuntu can see the SSD
+   1. Login into Windows 10, and set up Safe Mode: "Change advanced Startup Options" -> "Restart Now" -> "Troubleshoot" > "Advanced options" > "Startup Settings" > "Restart"
+   1. Boot laptop and press F12 -> BIOS Setup
+   1. System Configuration -> SATA Operation
+   1. Change SATA Operation from "RAID On" to "AHCI"
+   1. Apply and Exit. This will reboot the laptop, and provide several boot options
+   1. Choose "4. Safe Mode"
+   1. "Start" -> "Windows System" -> "Control Panel" -> "Device Manager". Check that the "IDE ATA/ATAPI controller" is "Intel(R) 100 Series/C230 Chipset Family SATA AHCI Controller"
+   1. Reboot normally. This should boot into the regular Window 10
+   1. If you reboot and go into the BIOS, SATA Operation should still be AHCI
+
+## Install Ubuntu
+
+1. Create a bootable USB stick with Ubuntu Live. You can do it from [Windows](https://www.ubuntu.com/download/desktop/create-a-usb-stick-on-windows) or [Linux](https://www.ubuntu.com/download/desktop/create-a-usb-stick-on-ubuntu)
+
+1. Boot the laptop with the USB stick (you need to press F12 while booting, and then select the USB stick from the BIOS menu)
+
+1. Launch Ubuntu Live
+
+1. Click on "Install Ubuntu 16.04.1 LTS" to start installation
+
+1. Select language (e.g. English)
+
+1. Select whether you want to connect to Wifi (in my case I couldn't, because it doesn't give you the option to enter the Wifi username)
+
+1. Select "Install third-party software for graphic and Wi-Fi hardware, Flash, MP3 and other media"
+
+1. Check "Turn off Secure Boot" and enter a password
