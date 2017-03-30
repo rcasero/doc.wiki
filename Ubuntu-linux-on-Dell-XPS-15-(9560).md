@@ -1,3 +1,5 @@
+Warning!!! These are my notes as I try to get Ubuntu working on a Dell XPS 15. This is not working yet. Don't get started, it may cause trouble with the machine
+
 ## Useful links
 
 * [Dell Windows Recovery Image](http://www.dell.com/support/home/us/en/19/Drivers/OSISO/WT64A). Create Windows installation media for your Dell device
