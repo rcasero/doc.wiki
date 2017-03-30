@@ -2,6 +2,8 @@
 
 * [Dell Windows Recovery Image](http://www.dell.com/support/home/us/en/19/Drivers/OSISO/WT64A). Create Windows installation media for your Dell device
 
+* [Ubuntu on Dell XPS 15 9560 (Early 2017)](https://bbs.archlinux.org/viewtopic.php?id=223056)
+
 ## Prep work with Windows
 
 1. Plug the power cord into the laptop
