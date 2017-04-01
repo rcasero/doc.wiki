@@ -58,14 +58,6 @@ Warning!!! These are my notes as I try to get Ubuntu working on a Dell XPS 15. T
 
 ## Upgrading things
 
-### Touchpad
-
-Moving your hand near the touchpad can cause the mouse pointer jump to the bottom left corner of the desktop and open the Trash. Sometimes, it also makes your cursor jump back so that you type in the middle of the sentence. To fix this problem, [Juan Hernández suggests](https://bugs.launchpad.net/ubuntu/+source/xorg/+bug/1574667/comments/32) replacing `xserver-xorg-input-synaptics` with `xserver-xorg-input-libinput`
-
-    sudo apt-get install xserver-xorg-input-libinput
-    sudo apt-get remove --purge xserver-xorg-input-synaptics
-    sudo reboot
-
 ### Graphics card driver
 
 By default, Ubuntu uses the noveau driver. You can switch to the nVidia driver
@@ -76,8 +68,22 @@ This will ask you for permission to deactivate Safe Booting, as it's a third-par
 
 The nVidia driver seems to work fine, and provides GPU acceleration. (See [Suspend](https://github.com/rcasero/doc/wiki/Ubuntu-linux-on-Dell-XPS-15-(9560)#suspend) for problems with waking up after suspend).
 
+## Fixing problems
+
+### Touchpad
+
+Moving your hand near the touchpad can cause the mouse pointer jump to the bottom left corner of the desktop and open the Trash. Sometimes, it also makes your cursor jump back so that you type in the middle of the sentence. To fix this problem, [Juan Hernández suggests](https://bugs.launchpad.net/ubuntu/+source/xorg/+bug/1574667/comments/32) replacing `xserver-xorg-input-synaptics` with `xserver-xorg-input-libinput`
+
+    sudo apt-get install xserver-xorg-input-libinput
+    sudo apt-get remove --purge xserver-xorg-input-synaptics
+    sudo reboot
+
 ## Outstanding problems
 
 ### Suspend
 
-Suspend works, but after waking up, the graphics are messed up. The desktop will show blocks of random colours.
+Suspend works, but after waking up
+
+* the graphics are messed up. The desktop will show blocks of random colours
+* bluetooth stops working. `sudo service bluetooth restart` doesn't solve the problem
+
