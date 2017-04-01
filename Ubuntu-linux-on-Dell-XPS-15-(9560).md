@@ -28,7 +28,7 @@ Warning!!! These are my notes as I try to get Ubuntu working on a Dell XPS 15. T
    1. Reboot normally. This should boot into the regular Window 10
    1. If you reboot and go into the BIOS, SATA Operation should still be AHCI
 
-## Install Ubuntu
+## Installing Ubuntu
 
 1. Create a bootable USB stick with Ubuntu Live (currently 16.04 LTS). You can do it from [Windows](https://www.ubuntu.com/download/desktop/create-a-usb-stick-on-windows) or [Linux](https://www.ubuntu.com/download/desktop/create-a-usb-stick-on-ubuntu)
 
