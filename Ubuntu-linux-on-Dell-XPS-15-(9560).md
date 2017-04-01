@@ -56,7 +56,7 @@ Warning!!! These are my notes as I try to get Ubuntu working on a Dell XPS 15. T
 
        sudo do-release-upgrade
 
-## Fixing issues
+## Upgrading things
 
 ### Touchpad
 
@@ -65,3 +65,19 @@ Moving your hand near the touchpad can cause the mouse pointer jump to the botto
     sudo apt-get install xserver-xorg-input-libinput
     sudo apt-get remove --purge xserver-xorg-input-synaptics
     sudo reboot
+
+### Graphics card driver
+
+By default, Ubuntu uses the noveau driver. You can switch to the nVidia driver
+
+    sudo apt-get install nvidia-375
+
+This will ask you for permission to deactivate Safe Booting, as it's a third-party driver. You'll have to provide a password, the system will reboot, boot up into a configuration mode that will ask whether you want to deactivate Safe Booting, and ask for said password.
+
+The nVidia driver seems to work fine, and provides GPU acceleration. (See [Suspend](https://github.com/rcasero/doc/wiki/Ubuntu-linux-on-Dell-XPS-15-%289560%29/#suspend) for problems with waking up after suspend).
+
+## Outstanding problems
+
+### Suspend
+
+Suspend works, but after waking up, the graphics are messed up. The desktop will show blocks of random colours.
