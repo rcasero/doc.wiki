@@ -30,7 +30,7 @@ Warning!!! These are my notes as I try to get Ubuntu working on a Dell XPS 15. T
 
 ## Install Ubuntu
 
-1. Create a bootable USB stick with Ubuntu Live. You can do it from [Windows](https://www.ubuntu.com/download/desktop/create-a-usb-stick-on-windows) or [Linux](https://www.ubuntu.com/download/desktop/create-a-usb-stick-on-ubuntu)
+1. Create a bootable USB stick with Ubuntu Live (currently 16.04 LTS). You can do it from [Windows](https://www.ubuntu.com/download/desktop/create-a-usb-stick-on-windows) or [Linux](https://www.ubuntu.com/download/desktop/create-a-usb-stick-on-ubuntu)
 
 1. Boot the laptop with the USB stick (you need to press F12 while booting, and then select the USB stick from the BIOS menu)
 
@@ -46,4 +46,12 @@ Warning!!! These are my notes as I try to get Ubuntu working on a Dell XPS 15. T
 
 1. Check "Turn off Secure Boot" and enter a password that you'll need later
 
-1. In "Installation Type" select "Something else"
+1. In "Installation Type", it should have detected the existing Windows installation, and offer to install Ubuntu alongside (dual boot).
+
+1. Now you'll see the partitions in your drive. Select the main one, that contains Windows, and reduce it to make space for Ubuntu. For example, I reduced the Windows space to 50 GB, and left the rest for Ubuntu.
+
+1. The [rest of the steps](https://www.ubuntu.com/download/desktop/install-ubuntu-desktop) (time zone, keyboard layout, login name and password) is straightforward, just complete them.
+
+1. After the system installs, you will have dual boot. Boot into Ubuntu, login and now you can upgrade to 16.10 (you don't have to, if you want to have LTS support, but I did).
+
+       sudo do-release-upgrade
