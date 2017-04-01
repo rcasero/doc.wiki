@@ -74,7 +74,7 @@ By default, Ubuntu uses the noveau driver. You can switch to the nVidia driver
 
 This will ask you for permission to deactivate Safe Booting, as it's a third-party driver. You'll have to provide a password, the system will reboot, boot up into a configuration mode that will ask whether you want to deactivate Safe Booting, and ask for said password.
 
-The nVidia driver seems to work fine, and provides GPU acceleration. (See [Suspend](https://github.com/rcasero/doc/wiki/Ubuntu-linux-on-Dell-XPS-15-%289560%29/#suspend) for problems with waking up after suspend).
+The nVidia driver seems to work fine, and provides GPU acceleration. (See [Suspend](https://github.com/rcasero/doc/wiki/Ubuntu-linux-on-Dell-XPS-15-(9560)#suspend) for problems with waking up after suspend).
 
 ## Outstanding problems
 
