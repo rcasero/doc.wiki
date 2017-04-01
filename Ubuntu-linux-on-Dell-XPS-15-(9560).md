@@ -55,3 +55,13 @@ Warning!!! These are my notes as I try to get Ubuntu working on a Dell XPS 15. T
 1. After the system installs, you will have dual boot. Boot into Ubuntu, login and now you can upgrade to 16.10 (you don't have to, if you want to have LTS support, but I did).
 
        sudo do-release-upgrade
+
+## Fixing issues
+
+### Touchpad
+
+Moving your hand near the touchpad can cause the mouse pointer jump to the bottom left corner of the desktop and open the Trash. Sometimes, it also makes your cursor jump back so that you type in the middle of the sentence. To fix this problem, [Juan Hernández suggests](https://bugs.launchpad.net/ubuntu/+source/xorg/+bug/1574667/comments/32) replacing xserver-xorg-input-synaptics with xserver-xorg-input-libinput
+
+    sudo apt-get install xserver-xorg-input-libinput
+    sudo apt-get remove --purge xserver-xorg-input-synaptics
+    sudo reboot
