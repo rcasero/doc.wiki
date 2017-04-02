@@ -90,3 +90,65 @@ Suspend works, but after waking up
 * the graphics are messed up. The desktop will show blocks of random colours
 * bluetooth stops working. `sudo service bluetooth restart` doesn't solve the problem
 
+You can reset the broken functionality by logging out and in again.
+
+## Install Windows 10 Pro as guest on VirtualBox with Ubuntu as host
+
+### Creating the recovery disk
+
+1. Boot the laptop into Windows from the dual boot menu.
+
+1. [Create a Dell Windows Recovery Image on a USB stick](http://www.dell.com/support/home/us/en/19/Drivers/OSISO/WT64A).
+
+1. Restart the laptop, and this time boot into Ubuntu.
+
+1. Launch "Disks" from the dash. This will show your internal drive and the USB stick that you have just created. 
+
+1. Click on the USB drive, and then click on the top-right menu, and select "Create Disk Image". Name the image file e.g. `windows_recovery.iso` and place it in `Downloads`. 
+
+### Adding a Windows virtual machine that runs on Ubuntu
+
+SECTION IN PROGRESS
+
+1. Install [VirtualBox](https://www.virtualbox.org/)
+
+       sudo apt-get install virtualbox
+
+1. Launch VirtualBox
+
+1. Click on "New"
+
+1. Set Name = "Windows 10 Pro", Type = "Microsoft Windows", Version = "Windows 10 (64-bit)".
+
+1. Set Memory Size, e.g. 4096 B = 4 GB.
+
+1. In "Hard drive", select "Create a virtual hard disk now".
+
+1. Select as type "VDI (VirtualBox Disk Image)"
+
+1. In "Storage on physical hard disk", select "Dynamically allocated"
+
+1. In "File location and size" enter e.g. "Windows 10 Pro" and "50 GB", and press "Create".
+
+Now you have created a bare-bones Windows 10 Pro disk that is missing the operative system. To install it,
+
+1. In the "Oracle VM VirtualBox Manager" you will see your new "Windows 10 Pro" virtual machine. This virtual machine is "Powered Off".
+
+1. Close VirtualBox
+
+1. Add yourself as a VirtualBox user by running on a terminal
+
+       sudo adduser $USER vboxusers
+
+1. Install the [Oracle VM VirtualBox Extension Pack](https://www.virtualbox.org/wiki/Downloads) that corresponds to your version of VirtualBox (it may be an "Old version"). For example, I have VirtualBox 5.1.6. 
+ 1. I go to "VirtualBox Older builds" -> "VirtualBox 5.1 (active maintenance)". 
+ 1. I look for section "VirtualBox 5.1.6", and download the "Extension pack". 
+ 1. This downloads the file `Oracle_VM_VirtualBox_Extension_Pack-5.1.6-110634a.vbox-extpack`.
+ 1. Click on the file, which gives you the option to install the Extension Pack. Click on "Install".
+ 1. Accept the licence and provide your password.
+
+1. Launch VirtualBox
+
+1. 
+
+1. Click "Start". This will launch the window "Select start-up disk". Browse to select the ISO file we created before, `/home/YOUR_USER_NAME/Downloads/windows_recovery.iso`, and click "Start"
