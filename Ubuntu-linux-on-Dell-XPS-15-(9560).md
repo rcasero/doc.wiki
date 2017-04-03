@@ -160,3 +160,7 @@ Now you have created a bare-bones disk prepared to receive Windows 10 Pro, but w
 The tricky bit will be to install Windows only with the recovery USB. A URL with pertinent info
 
 https://forums.virtualbox.org/viewtopic.php?t=33356
+
+Even better, how to access your already installed Windows from VirtualBox
+
+http://greenash.net.au/thoughts/2016/02/running-a-real-windows-install-in-virtualbox-on-linux/
