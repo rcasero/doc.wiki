@@ -118,6 +118,27 @@ First, we want to install VirtualBox
 
 1. Launch VirtualBox
 
+Now we install the Extension Pack (Guest additions) so that we can mount USB 2.0 and 3.0 devices.
+
+1. Install the [Oracle VM VirtualBox Extension Pack](https://www.virtualbox.org/wiki/Downloads) that corresponds to your version of VirtualBox (it may be an "Old version"). For example, I have VirtualBox 5.1.6. 
+ 1. I go to "VirtualBox Older builds" -> "VirtualBox 5.1 (active maintenance)". 
+ 1. I look for section "VirtualBox 5.1.6", and download the "Extension pack". 
+ 1. This downloads the file `Oracle_VM_VirtualBox_Extension_Pack-5.1.6-110634a.vbox-extpack`.
+ 1. Click on the file, which gives you the option to install the Extension Pack. Click on "Install".
+ 1. Accept the licence and provide your password.
+
+1. Add yourself as a VirtualBox user by running on a terminal
+
+       sudo adduser $USER vboxusers
+
+1. Log out of Ubuntu and log in again.
+
+1. Create an ISO file of the USB stick (Dell's rescue USB is called DELLRESTORE).
+
+       dd if=/media/YOUR_USER_NAME/DELLRESTORE of=~/Downloads/windows_recovery.iso
+
+1. Launch VirtualBox.
+
 1. Click on "New"
 
 1. Set Name = "Windows 10 Pro", Type = "Microsoft Windows", Version = "Windows 10 (64-bit)".
@@ -132,42 +153,10 @@ First, we want to install VirtualBox
 
 1. In "File location and size" enter e.g. "Windows 10 Pro" and "50 GB", and press "Create".
 
-1. In the "Oracle VM VirtualBox Manager" you will see your new "Windows 10 Pro" virtual machine. This virtual machine is "Powered Off". Let it be like that.
+1. In the "Oracle VM VirtualBox Manager" you will see your new "Windows 10 Pro" virtual machine. This virtual machine is "Powered Off". 
 
-Now you have created a bare-bones disk prepared to receive Windows 10 Pro, but with nothing on it. Now we install the Extension Pack (Guest additions) so that we can mount USB 2.0 and 3.0 devices.
+Now you have created a bare-bones disk prepared to receive Windows 10 Pro, but with nothing on it. 
 
-1. Install the [Oracle VM VirtualBox Extension Pack](https://www.virtualbox.org/wiki/Downloads) that corresponds to your version of VirtualBox (it may be an "Old version"). For example, I have VirtualBox 5.1.6. 
- 1. I go to "VirtualBox Older builds" -> "VirtualBox 5.1 (active maintenance)". 
- 1. I look for section "VirtualBox 5.1.6", and download the "Extension pack". 
- 1. This downloads the file `Oracle_VM_VirtualBox_Extension_Pack-5.1.6-110634a.vbox-extpack`.
- 1. Click on the file, which gives you the option to install the Extension Pack. Click on "Install".
- 1. Accept the licence and provide your password.
+The tricky bit will be to install Windows only with the recovery USB. A URL with pertinent info
 
-1. Add yourself as a VirtualBox user by running on a terminal
-
-       sudo adduser $USER vboxusers
-
-
-1. Log out of Ubuntu and log in again.
-
-1. Create an ISO file of the USB stick (Dell's rescue USB is called DELLRESTORE).
-
-       dd if=/media/YOUR_USER_NAME/DELLRESTORE of=~/Downloads/windows_recovery.iso
-
-1. Launch VirtualBox.
-
-1. Settings -> Storage -> Controller SATA -> Adds Optical Drive -> Choose disk -> `/home/YOUR_USER_NAME/Downloads/windows_recovery.iso`
-
-Next, we set things up so that we can boot from the USB stick
-
-1. Go to "Settings" -> "USB", and select the "USB 3.0 (xHCI) Controller".
-
-1. If you click on the USB with the "+" sign, you'll see a list of the USB devices connected to your laptop. Select the one with the Windows Recovery stick.
-
-Now we are ready to boot the Windows VM from the USB stick.
-
-1. In the VirtualBox manager, select the Windows 10 Pro virtual machine and click "Start".
-
-1. Quickly, click into the startup screen, and press the keys Fn+F12 (in the XPS, if you press F12, it means "brighter screen". To get F12, you need to also press Fn.) This takes you into the boot selection screen.
-
-1. Click "Start". This will launch the window "Select start-up disk". Browse to select the ISO file we created before, `/home/YOUR_USER_NAME/Downloads/windows_recovery.iso`, and click "Start"
+https://forums.virtualbox.org/viewtopic.php?t=33356
