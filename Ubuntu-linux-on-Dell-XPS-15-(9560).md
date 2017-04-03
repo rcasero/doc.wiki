@@ -137,19 +137,41 @@ Now we install the Extension Pack (Guest additions) so that we can mount USB 2.0
 
 Now, we are going to connect VirtualBox to the Windows 10 Pro installation that came with the laptop.
 
+1. Reboot, and press F12 during the Dell logo to enter the BIOS configuration.
 
+1. Check that you have Secure Boot -> Secure Boot Enable -> Disabled.
 
-## OLD STUFF
+1. Save and exit, and boot into Ubuntu.
 
-1. Create an ISO file of the USB stick (Dell's rescue USB is called DELLRESTORE).
+1. Install gparted
 
-       dd if=/media/YOUR_USER_NAME/DELLRESTORE of=~/Downloads/windows_recovery.iso
+       sudo apt-get install gparted
 
-1. Launch VirtualBox.
+1. Run gparted and write down the partitions used by Windows. In my case, it was partitions `/dev/nvme0n1p1` (`/boot/efi`), `/dev/nvme0n1p3` (OS / "Windows C drive"), `/dev/nvme0n1p4` (WINRETOOLS).
+ * We ignore `/dev/nvme0n1p2` (Microsoft reserved partition), `/dev/nvme0n1p5` (Image) and `/dev/nvme0n1p6` (DELLSUPPORT).
 
-1. Click on "New"
+1. Launch VirtualBox (you shouldn't have any virtual machines here), and go to File -> Preferences. Rename the default machine folder from "/home/YOUR_USER_NAME/VirtualBox VMs" to "/home/YOUR_USER_NAME/VirtualBox_VMs". Rename the "/home/YOUR_USER_NAME/VirtualBox VMs" folder on your filesystem too, if it already exists. The reason for this is that whitespaces cause problems if you forget quotes, etc.
 
-1. Set Name = "Windows 10 Pro", Type = "Microsoft Windows", Version = "Windows 10 (64-bit)".
+1. Create the "raw disk", which is a file with a pointer to the actuall Windows partitions
+
+       sudo VBoxManage internalcommands createrawvmdk \
+       -filename "/home/rcasero/VirtualBox_VMs/win10pro.vmdk" \
+       -rawdisk /dev/nvme0n1 \
+       -partitions 1,3,4
+
+THIS IS NOT WORKING YET, check this link
+
+http://www.virtualbox.org/manual/ch09.html#rawdisk
+
+1. Change the owner and group of the pointer files, so that you can use them as a user and not superuser
+
+       sudo chown YOUR_USER_NAME:YOUR_USER_NAME VirtualBox_VMs/win10pro*
+
+After creating that pointer to the actual Windows partitions, we create a virtual machine for Windows 10 Pro in VirtualBox.
+
+1. On VirtualBox, click on "New"
+
+1. Set Name = "Windows_10_Pro", Type = "Microsoft Windows", Version = "Windows 10 (64-bit)".
 
 1. Set Memory Size, e.g. 4096 B = 4 GB.
 
@@ -162,6 +184,16 @@ Now, we are going to connect VirtualBox to the Windows 10 Pro installation that 
 1. In "File location and size" enter e.g. "Windows 10 Pro" and "50 GB", and press "Create".
 
 1. In the "Oracle VM VirtualBox Manager" you will see your new "Windows 10 Pro" virtual machine. This virtual machine is "Powered Off". 
+
+
+## OLD STUFF
+
+1. Create an ISO file of the USB stick (Dell's rescue USB is called DELLRESTORE).
+
+       dd if=/media/YOUR_USER_NAME/DELLRESTORE of=~/Downloads/windows_recovery.iso
+
+1. Launch VirtualBox.
+
 
 Now you have created a bare-bones disk prepared to receive Windows 10 Pro, but with nothing on it. 
 
