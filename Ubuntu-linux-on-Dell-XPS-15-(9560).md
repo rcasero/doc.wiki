@@ -129,11 +129,12 @@ Now we install the Extension Pack (Guest additions) so that we can mount USB 2.0
  1. Click on the file, which gives you the option to install the Extension Pack. Click on "Install".
  1. Accept the licence and provide your password.
 
-1. Add yourself as a VirtualBox user by running on a terminal
+1. Add yourself as a VirtualBox user and to the `disk` group by running on a terminal
 
        sudo adduser $USER vboxusers
+       sudo adduser $USER disk
 
-1. Log out of Ubuntu and log in again.
+1. Log out of Ubuntu and log in again for the changes to take effect.
 
 Now, we are going to connect VirtualBox to the Windows 10 Pro installation that came with the laptop.
 
@@ -159,10 +160,6 @@ Now, we are going to connect VirtualBox to the Windows 10 Pro installation that 
        -rawdisk /dev/nvme0n1 \
        -partitions 1,3,4
 
-THIS IS NOT WORKING YET, check this link
-
-http://www.virtualbox.org/manual/ch09.html#rawdisk
-
 1. Change the owner and group of the pointer files, so that you can use them as a user and not superuser
 
        sudo chown YOUR_USER_NAME:YOUR_USER_NAME VirtualBox_VMs/win10pro*
@@ -175,16 +172,13 @@ After creating that pointer to the actual Windows partitions, we create a virtua
 
 1. Set Memory Size, e.g. 4096 B = 4 GB.
 
-1. In "Hard drive", select "Create a virtual hard disk now".
+1. In "Hard drive", select "Use an existing virtual hard disk file", and select `/home/YOUR_USER_NAME/VirtualBox_VMs/win10pro.vmdk`.
 
-1. Select as type "VDI (VirtualBox Disk Image)"
-
-1. In "Storage on physical hard disk", select "Dynamically allocated"
-
-1. In "File location and size" enter e.g. "Windows 10 Pro" and "50 GB", and press "Create".
+1. Click "Create".
 
 1. In the "Oracle VM VirtualBox Manager" you will see your new "Windows 10 Pro" virtual machine. This virtual machine is "Powered Off". 
 
+WHEN TRYING TO BOOT THE VIRTUAL MACHINE, I GET "NO BOOTABLE MEDIA FOUND".
 
 ## OLD STUFF
 
