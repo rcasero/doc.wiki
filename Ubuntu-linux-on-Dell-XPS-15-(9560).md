@@ -106,9 +106,11 @@ You can reset the broken functionality by logging out and in again.
 
 1. Click on the USB drive, and then click on the top-right menu, and select "Create Disk Image". Name the image file e.g. `windows_recovery.iso` and place it in `Downloads`. 
 
-### Adding a Windows virtual machine that runs on Ubuntu
+### Running the pre-installed Windows 10 Pro from Ubuntu using VirtualBox
 
 SECTION IN PROGRESS
+
+Basically, we are going to install VirtualBox in Ubuntu and follow GreenAsh's [Running a real Windows install in VirtualBox on Linux](http://greenash.net.au/thoughts/2016/02/running-a-real-windows-install-in-virtualbox-on-linux/) instructions.
 
 First, we want to install VirtualBox
 
@@ -118,7 +120,7 @@ First, we want to install VirtualBox
 
 1. Launch VirtualBox
 
-Now we install the Extension Pack (Guest additions) so that we can mount USB 2.0 and 3.0 devices.
+Now we install the Extension Pack (Guest additions) so that we can mount USB 2.0 and 3.0 devices, and other extended functionality.
 
 1. Install the [Oracle VM VirtualBox Extension Pack](https://www.virtualbox.org/wiki/Downloads) that corresponds to your version of VirtualBox (it may be an "Old version"). For example, I have VirtualBox 5.1.6. 
  1. I go to "VirtualBox Older builds" -> "VirtualBox 5.1 (active maintenance)". 
@@ -132,6 +134,12 @@ Now we install the Extension Pack (Guest additions) so that we can mount USB 2.0
        sudo adduser $USER vboxusers
 
 1. Log out of Ubuntu and log in again.
+
+Now, we are going to connect VirtualBox to the Windows 10 Pro installation that came with the laptop.
+
+
+
+## OLD STUFF
 
 1. Create an ISO file of the USB stick (Dell's rescue USB is called DELLRESTORE).
 
