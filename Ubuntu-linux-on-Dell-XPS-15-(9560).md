@@ -151,7 +151,7 @@ Now, we are going to connect VirtualBox to the Windows 10 Pro installation that 
 1. Run gparted and write down the partitions used by Windows. In my case, it was partitions `/dev/nvme0n1p1` (`/boot/efi`), `/dev/nvme0n1p3` (OS / "Windows C drive"), `/dev/nvme0n1p4` (WINRETOOLS).
  * We ignore `/dev/nvme0n1p2` (Microsoft reserved partition), `/dev/nvme0n1p5` (Image) and `/dev/nvme0n1p6` (DELLSUPPORT).
 
-1. Launch VirtualBox (you shouldn't have any virtual machines here), and go to File -> Preferences. Rename the default machine folder from "/home/YOUR_USER_NAME/VirtualBox VMs" to "/home/YOUR_USER_NAME/VirtualBox_VMs". Rename the "/home/YOUR_USER_NAME/VirtualBox VMs" folder on your filesystem too, if it already exists. The reason for this is that whitespaces cause problems if you forget quotes, etc.
+1. Launch VirtualBox (you shouldn't have any virtual machines here), and go to File -> Preferences. Rename the default machine folder from `/home/$USER/VirtualBox VMs` to `/home/$USER/VirtualBox_VMs`. Rename the `/home/$USER/VirtualBox VMs` folder on your filesystem too, if it already exists. The reason for this is that whitespaces cause problems if you forget quotes, etc.
 
 1. Create the "raw disk", which is a file with a pointer to the actuall Windows partitions
 
@@ -162,7 +162,7 @@ Now, we are going to connect VirtualBox to the Windows 10 Pro installation that 
 
 1. Change the owner and group of the pointer files, so that you can use them as a user and not superuser
 
-       sudo chown YOUR_USER_NAME:YOUR_USER_NAME VirtualBox_VMs/win10pro*
+       sudo chown $USER:$USER VirtualBox_VMs/win10pro*
 
 After creating that pointer to the actual Windows partitions, we create a virtual machine for Windows 10 Pro in VirtualBox.
 
@@ -172,7 +172,7 @@ After creating that pointer to the actual Windows partitions, we create a virtua
 
 1. Set Memory Size, e.g. 4096 B = 4 GB.
 
-1. In "Hard drive", select "Use an existing virtual hard disk file", and select `/home/YOUR_USER_NAME/VirtualBox_VMs/win10pro.vmdk`.
+1. In "Hard drive", select "Use an existing virtual hard disk file", and select `/home/$USER/VirtualBox_VMs/win10pro.vmdk`.
 
 1. Click "Create".
 
@@ -184,7 +184,7 @@ WHEN TRYING TO BOOT THE VIRTUAL MACHINE, I GET "NO BOOTABLE MEDIA FOUND".
 
 1. Create an ISO file of the USB stick (Dell's rescue USB is called DELLRESTORE).
 
-       dd if=/media/YOUR_USER_NAME/DELLRESTORE of=~/Downloads/windows_recovery.iso
+       dd if=/media/$USER/DELLRESTORE of=~/Downloads/windows_recovery.iso
 
 1. Launch VirtualBox.
 
