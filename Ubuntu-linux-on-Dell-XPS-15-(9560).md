@@ -1,4 +1,6 @@
-These are my notes to get Ubuntu working on a Dell XPS 15 (9560, early 2017). At this point, I have Ubuntu 16.10 running, dual boot with Windows 10 Pro, and it works fine. 
+**DISCLAIMER: These are my personal notes for experiments with my own laptop. These instructions could cause data loss, damage to your system, or even your system becoming unusable. Use at your own risk.**
+
+These are my notes to get Ubuntu working on a Dell XPS 15 (9560, early 2017). At this point, I have Ubuntu 16.10 running, dual boot with Windows 10 Pro, and it works fine.
 
 Getting it to work is not rocket science, but it's not trivial either. You need to be a bit comfortable with linux and the command line. 
 
@@ -106,11 +108,11 @@ You can reset the broken functionality by logging out and in again.
 
 1. Click on the USB drive, and then click on the top-right menu, and select "Create Disk Image". Name the image file e.g. `windows_recovery.iso` and place it in `Downloads`. 
 
-### Running the pre-installed Windows 10 Pro from Ubuntu using VirtualBox
+### Running the pre-installed Windows 10 Pro from Ubuntu as a raw disk using VirtualBox
 
-SECTION IN PROGRESS
+**DISCLAIMER: The instructions in this section are particularly dangerous, and can corrupt or destroy your system. If you use these instructions, it's really at your own risk.**
 
-Basically, we are going to install VirtualBox in Ubuntu and follow GreenAsh's [Running a real Windows install in VirtualBox on Linux](http://greenash.net.au/thoughts/2016/02/running-a-real-windows-install-in-virtualbox-on-linux/) instructions.
+Basically, we are going to install VirtualBox in Ubuntu and follow GreenAsh's [Running a real Windows install in VirtualBox on Linux](http://greenash.net.au/thoughts/2016/02/running-a-real-windows-install-in-virtualbox-on-linux/) instructions, slightly modified and with a couple of extra steps at the end.
 
 First, we want to install VirtualBox
 
@@ -136,7 +138,7 @@ Now we install the Extension Pack (Guest additions) so that we can mount USB 2.0
 
 1. Log out of Ubuntu and log in again for the changes to take effect.
 
-Now, we are going to connect VirtualBox to the Windows 10 Pro installation that came with the laptop.
+Now, we are going to connect VirtualBox to the Windows 10 Pro installation that came with the laptop. First, just some basic set up.
 
 1. Reboot, and press F12 during the Dell logo to enter the BIOS configuration.
 
@@ -144,29 +146,30 @@ Now, we are going to connect VirtualBox to the Windows 10 Pro installation that 
 
 1. Save and exit, and boot into Ubuntu.
 
+1. Launch VirtualBox (you shouldn't have any virtual machines here), and go to File -> Preferences. Rename the default machine folder from `/home/$USER/VirtualBox VMs` to `/home/$USER/VirtualBox_VMs`. Rename the `/home/$USER/VirtualBox VMs` folder on your filesystem too, if it already exists. The reason for this is that whitespaces cause problems if you forget quotes, etc.
+
+Now we are getting serious. This is the bit where we basically follow GreenAsh's [Running a real Windows install in VirtualBox on Linux](http://greenash.net.au/thoughts/2016/02/running-a-real-windows-install-in-virtualbox-on-linux/) instructions
+
 1. Install gparted
 
        sudo apt-get install gparted
 
-1. Run gparted and write down the partitions used by Windows. In my case, it was partitions `/dev/nvme0n1p1` (`/boot/efi`), `/dev/nvme0n1p3` (OS / "Windows C drive"), `/dev/nvme0n1p4` (WINRETOOLS).
- * We ignore `/dev/nvme0n1p2` (Microsoft reserved partition), `/dev/nvme0n1p5` (Image) and `/dev/nvme0n1p6` (DELLSUPPORT).
+1. Run gparted and write down the partitions used by Windows. In my case, it was partitions `/dev/nvme0n1p1` (`/boot/efi`), `/dev/nvme0n1p2` (Microsoft reserved partition), `/dev/nvme0n1p3` (OS / "Windows C drive"), `/dev/nvme0n1p4` (WINRETOOLS), `/dev/nvme0n1p5` (Image) and `/dev/nvme0n1p6` (DELLSUPPORT).
 
-1. Launch VirtualBox (you shouldn't have any virtual machines here), and go to File -> Preferences. Rename the default machine folder from `/home/$USER/VirtualBox VMs` to `/home/$USER/VirtualBox_VMs`. Rename the `/home/$USER/VirtualBox VMs` folder on your filesystem too, if it already exists. The reason for this is that whitespaces cause problems if you forget quotes, etc.
-
-1. Create the "raw disk", which is a file with a pointer to the actuall Windows partitions
+1. Create the "raw disk", which is a file with a pointer to the actual Windows partitions. In the example above, Windows is using partitions 1-6.
 
        sudo VBoxManage internalcommands createrawvmdk \
        -filename "/home/rcasero/VirtualBox_VMs/win10pro.vmdk" \
        -rawdisk /dev/nvme0n1 \
-       -partitions 1,3,4
+       -partitions 1,2,3,4,5,6
 
-1. Change the owner and group of the pointer files, so that you can use them as a user and not superuser
+1. Change the owner and group of the pointer files, so that you can use them as a user and not superuser (otherwise, VirtualBox won't be able to use these files)
 
        sudo chown $USER:$USER VirtualBox_VMs/win10pro*
 
 After creating that pointer to the actual Windows partitions, we create a virtual machine for Windows 10 Pro in VirtualBox.
 
-1. On VirtualBox, click on "New"
+1. In VirtualBox, click on "New"
 
 1. Set Name = "Windows_10_Pro", Type = "Microsoft Windows", Version = "Windows 10 (64-bit)".
 
@@ -178,23 +181,10 @@ After creating that pointer to the actual Windows partitions, we create a virtua
 
 1. In the "Oracle VM VirtualBox Manager" you will see your new "Windows 10 Pro" virtual machine. This virtual machine is "Powered Off". 
 
-WHEN TRYING TO BOOT THE VIRTUAL MACHINE, I GET "NO BOOTABLE MEDIA FOUND".
+If you try to boot now, you'll get a "FATAL! No bootable medium found" error. So we need a couple of final tweaks.
 
-## OLD STUFF
+1. In VirtualBox, select the new Windows 10 Pro virtual machine, Settings -> Storage. Select `win10pro.vmdk` under `Controller: SATA` and check "Solid-state drive", as the Dell XPS 15 comes with an SSD.
 
-1. Create an ISO file of the USB stick (Dell's rescue USB is called DELLRESTORE).
+1. Now select "System", and check "Enable EFI (special OSes only)".
 
-       dd if=/media/$USER/DELLRESTORE of=~/Downloads/windows_recovery.iso
-
-1. Launch VirtualBox.
-
-
-Now you have created a bare-bones disk prepared to receive Windows 10 Pro, but with nothing on it. 
-
-The tricky bit will be to install Windows only with the recovery USB. A URL with pertinent info
-
-https://forums.virtualbox.org/viewtopic.php?t=33356
-
-Even better, how to access your already installed Windows from VirtualBox
-
-http://greenash.net.au/thoughts/2016/02/running-a-real-windows-install-in-virtualbox-on-linux/
+At this point, if you click "Start", the virtual machine will launch and boot your Windows 10 installation.
