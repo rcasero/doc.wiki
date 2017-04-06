@@ -129,7 +129,7 @@ First, we want to install VirtualBox
 
 1. Install [VirtualBox](https://www.virtualbox.org/)
 
-       sudo apt-get install virtualbox
+       sudo apt-get install virtualbox virtualbox-guest-dkms
 
 1. Launch VirtualBox
 
