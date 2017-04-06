@@ -22,11 +22,12 @@ However, at this point there are a couple of [outstanding problems](#outstanding
          * [Bidirectional interaction between Ubuntu host and Windows guest](#bidirectional-interaction-between-ubuntu-host-and-windows-guest)
    * [Outstanding problems](#outstanding-problems)
       * [Suspend](#suspend)
-      * [Booting Windows alternatively as native or as virtual machine makes Office 2013 detect a hardware change and ask for re-activation (you only have a couple of online activations before you have to go through a slow phone process, so you probably want to stick to running Office either natively or on the virtual machine).](#booting-windows-alternatively-as-native-or-as-virtual-machine-makes-office-2013-detect-a-hardware-change-and-ask-for-re-activation-you-only-have-a-couple-of-online-activations-before-you-have-to-go-through-a-slow-phone-process-so-you-probably-want-to-stick-to-running-office-either-natively-or-on-the-virtual-machine)
+      * [Office detects hardware change when booting natively/virtual machine](#office-detects-hardware-change-when-booting-nativelyvirtual-machine)
       * [Drag'n'Drop from Windows to Linux not working](#dragndrop-from-windows-to-linux-not-working)
    * [References](#references)
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
+
 
 # Installation steps
 
