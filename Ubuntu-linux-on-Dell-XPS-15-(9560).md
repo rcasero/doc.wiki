@@ -296,8 +296,11 @@ Suspend works, but after waking up
 
 * the graphics are a bit messed up (the machine is still usable). The desktop will show blocks of random colours
 * bluetooth stops working. `sudo service bluetooth restart` doesn't solve the problem
+* wifi may stop working and need `sudo service network-manager restart` to enable, plus then clicking on "Enable Wi-Fi"
 
 You can reset the broken functionality by logging out and in again.
+
+This message thread provides a [script to fix broken suspend](https://ubuntuforums.org/showthread.php?t=2317843&p=13546756#post13546756), but although it seems that it protects the wifi, the screen wallpaper still gets corrupted in my case.
 
 ## Office detects hardware change when booting natively/virtual machine
 
