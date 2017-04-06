@@ -2,7 +2,7 @@
 
 These are my notes to get Ubuntu working on a Dell XPS 15 (9560, early 2017). At this point, I have Ubuntu 16.10 running, dual boot with Windows 10 Pro, and it works fine. I can also run the Windows 10 Pro (guest) from Ubuntu (host) as a virtual machine, at full resolution. I.e. I can choose whether I want to boot Windows natively, or as a virtual machine from Ubuntu.
 
-However, at this point there are a couple of [outstanding problems](#outstanding-problems) with suspend and trying to run Office both natively and on the virtual machine. Also, sometimes [the dual boot disappears and the laptop will boot Windows directly](#windows-update-removes-your-dual-boot) (see below for easy fix).
+However, at this point there are a couple of [outstanding problems](#outstanding-problems) with suspend, trying to run Office both natively and on the virtual machine, and drag'n'drop from Windows to Ubuntu. Also, sometimes [the dual boot disappears and the laptop will boot Windows directly](#windows-update-removes-your-dual-boot) (see below for easy fix).
 
 
 # Table of Contents
