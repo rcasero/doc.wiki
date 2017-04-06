@@ -20,6 +20,7 @@ However, there are a couple of small [outstanding problems](#outstanding-problem
          * [Letting VirtualBox boot the native Windows 10 Pro installation as a virtual machine](#letting-virtualbox-boot-the-native-windows-10-pro-installation-as-a-virtual-machine)
          * [Enabling full resolution for the guest Windows 10 Pro virtual machine](#enabling-full-resolution-for-the-guest-windows-10-pro-virtual-machine)
          * [Bidirectional interaction between Ubuntu host and Windows guest](#bidirectional-interaction-between-ubuntu-host-and-windows-guest)
+         * [Shared folders](#shared-folders)
    * [Outstanding problems](#outstanding-problems)
       * [Suspend](#suspend)
       * [Office detects hardware change when booting natively/virtual machine](#office-detects-hardware-change-when-booting-nativelyvirtual-machine)
