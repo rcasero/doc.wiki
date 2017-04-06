@@ -220,7 +220,7 @@ Suspend works, but after waking up
 
 You can reset the broken functionality by logging out and in again.
 
-## Booting Windows alternatively natively or as virtual machine makes Office 2013 detect a hardware change and ask for re-registration
+## Booting Windows alternatively as native or as virtual machine makes Office 2013 detect a hardware change and ask for re-registration
 
 https://mazimi.wordpress.com/2007/07/11/getting-around-windows-activation-when-virtualizing/
 
