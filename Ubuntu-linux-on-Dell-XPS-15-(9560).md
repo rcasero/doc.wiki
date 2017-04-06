@@ -16,10 +16,17 @@ However, at this point there are a couple of [outstanding problems](#outstanding
          * [Touchpad](#touchpad)
          * [Windows update removes your dual boot](#windows-update-removes-your-dual-boot)
       * [Run your native Windows 10 Pro install as guest on VirtualBox with Ubuntu as host](#run-your-native-windows-10-pro-install-as-guest-on-virtualbox-with-ubuntu-as-host)
+         * [Prep work](#prep-work)
+         * [Letting VirtualBox boot the native Windows 10 Pro installation as a virtual machine](#letting-virtualbox-boot-the-native-windows-10-pro-installation-as-a-virtual-machine)
+         * [Enabling full resolution for the guest Windows 10 Pro virtual machine](#enabling-full-resolution-for-the-guest-windows-10-pro-virtual-machine)
+         * [Bidirectional interaction between Ubuntu host and Windows guest](#bidirectional-interaction-between-ubuntu-host-and-windows-guest)
    * [Outstanding problems](#outstanding-problems)
       * [Suspend](#suspend)
-      * [Booting Windows alternatively natively or as virtual machine makes Office 2013 detect a hardware change and ask for re-registration](#booting-windows-alternatively-natively-or-as-virtual-machine-makes-office-2013-detect-a-hardware-change-and-ask-for-re-registration)
+      * [Booting Windows alternatively as native or as virtual machine makes Office 2013 detect a hardware change and ask for re-activation (you only have a couple of online activations before you have to go through a slow phone process, so you probably want to stick to running Office either natively or on the virtual machine).](#booting-windows-alternatively-as-native-or-as-virtual-machine-makes-office-2013-detect-a-hardware-change-and-ask-for-re-activation-you-only-have-a-couple-of-online-activations-before-you-have-to-go-through-a-slow-phone-process-so-you-probably-want-to-stick-to-running-office-either-natively-or-on-the-virtual-machine)
+      * [Drag'n'Drop from Windows to Linux not working](#dragndrop-from-windows-to-linux-not-working)
    * [References](#references)
+
+Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 
 # Installation steps
 
