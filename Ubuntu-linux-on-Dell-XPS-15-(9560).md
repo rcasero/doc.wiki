@@ -1,8 +1,8 @@
 **DISCLAIMER: These are my personal notes for experiments with my own laptop. These instructions could cause data loss, damage to your system, or even your system becoming unusable. Use at your own risk.**
 
-These are my notes to get Ubuntu working on a Dell XPS 15 (9560, early 2017). At this point, I have Ubuntu 16.10 running, dual boot with Windows 10 Pro, and it works fine. I can also run the Windows 10 Pro (guest) from Ubuntu (host) as a virtual machine, at full resolution. I.e. I can choose whether I want to boot Windows natively, or as a virtual machine from Ubuntu.
+These are my notes to get Ubuntu working on a Dell XPS 15 (9560, early 2017). At this point, I have Ubuntu 16.10 running, encrypted home directory, dual boot with Windows 10 Pro, and it works fine. I can also run the Windows 10 Pro (guest) from Ubuntu (host) as a virtual machine, at full resolution. I.e. I can choose whether I want to boot Windows natively, or as a virtual machine from Ubuntu. I also have a shared folder so that Windows (as virtual machine) can access my linux home directory. This way, all the data and documents can live on the Ubuntu partition and I don't need to allocate extra space for data in the Windows partition.
 
-However, at this point there are a couple of [outstanding problems](#outstanding-problems) with suspend, trying to run Office both natively and on the virtual machine, and drag'n'drop from Windows to Ubuntu. Also, sometimes [the dual boot disappears and the laptop will boot Windows directly](#windows-update-removes-your-dual-boot) (see below for easy fix).
+However, there are a couple of small [outstanding problems](#outstanding-problems) with suspend, trying to run Office both natively and on the virtual machine, and drag'n'drop from Windows to Ubuntu. Also, sometimes [the dual boot disappears and the laptop will boot Windows directly](#windows-update-removes-your-dual-boot) (see below for easy fix).
 
 
 # Table of Contents
@@ -262,6 +262,30 @@ With this settings, the whole screen will display a Windows 10 Pro session, indi
 1. Select "Bidirectional" for "Shared Clipboard". This enables copying something in Ubuntu and pasting to Windows, or vice versa.
 
 1. Select "Bidirectional" for "Drag'n'Drop". This enables dragging a file from the Ubuntu file manager, and drop it in Windows, making a copy. For me, this works from Ubuntu to Windows, but not the other way around.
+
+### Shared folders
+
+1. With the virtual machine shut down, open "Settings" -> "Shared folders".
+
+1. Click on "Add new shared folders", and point it to your linux home directory. "Folder path" = `/home/$USER`, "Folder name" = `linux_$USER`, where `$USER` is your linux username, , "Read-only" = No, "Auto-mount" = Yes.
+
+1. When trying to start the virtual machine, I got the error
+
+       Kernel driver not installed (rc=-1908)
+       
+       The VirtualBox Linux kernel driver (vboxdrv) is either not loaded or there is a permission problem with /dev/vboxdrv. Please reinstall the kernel module by executing
+       
+       '/sbin/vboxconfig'
+       
+       as root.
+       
+       where: suplibOsInit what: 3 VERR_VM_DRIVER_NOT_INSTALLED (-1908) - The support driver is not installed. On linux, open returned ENOENT.
+
+1. Running the suggested command fixed the error
+
+       sudo /sbin/vboxconfig
+
+1. Start the Windows 10 Pro virtual machine. In File Explorer now you have a `linux_$USER` folder assigned to unit `E:\`. This way, Windows can access the Ubuntu partition, so that you can store your data and documents there.
 
 # Outstanding problems
 
