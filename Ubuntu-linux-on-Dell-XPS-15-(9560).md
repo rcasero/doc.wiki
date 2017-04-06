@@ -129,6 +129,8 @@ Usually, in VirtualBox you create a virtual disk where you install your guest op
 
 Basically, we are going to install VirtualBox in Ubuntu and follow GreenAsh's [Running a real Windows install in VirtualBox on Linux](http://greenash.net.au/thoughts/2016/02/running-a-real-windows-install-in-virtualbox-on-linux/) instructions, slightly modified and with a couple of extra steps at the end.
 
+### Prep work
+
 First, we want to install VirtualBox
 
 1. Install [VirtualBox](https://www.virtualbox.org/)
@@ -158,7 +160,7 @@ Now we install the Extension Pack so that we can mount USB 2.0 and 3.0 devices, 
 
 1. Log out of Ubuntu and log in again for the changes to take effect.
 
-Now, we are going to connect VirtualBox to the Windows 10 Pro installation that came with the laptop. First, just some basic set up.
+Now, some basic set up to prepare VirtualBox.
 
 1. Reboot, and press F12 during the Dell logo to enter the BIOS configuration.
 
@@ -167,6 +169,8 @@ Now, we are going to connect VirtualBox to the Windows 10 Pro installation that 
 1. Save and exit, and boot into Ubuntu.
 
 1. Launch VirtualBox (you shouldn't have any virtual machines here), and go to File -> Preferences. Rename the default machine folder from `/home/$USER/VirtualBox VMs` to `/home/$USER/VirtualBox_VMs`. Rename the `/home/$USER/VirtualBox VMs` folder on your filesystem too, if it already exists. The reason for this is that whitespaces cause problems if you forget quotes, etc.
+
+### Letting VirtualBox boot the native Windows 10 Pro installation as a virtual machine
 
 Now we are getting serious. This is the bit where we basically follow GreenAsh's [Running a real Windows install in VirtualBox on Linux](http://greenash.net.au/thoughts/2016/02/running-a-real-windows-install-in-virtualbox-on-linux/) instructions
 
@@ -207,6 +211,8 @@ If you try to boot now, you'll get a "FATAL! No bootable medium found" error. So
 
 1. Now select "System", and check "Enable EFI (special OSes only)".
 
+### Enabling full resolution for the guest Windows 10 Pro virtual machine
+
 At this point, if you click "Start", the virtual machine will launch and boot your Windows 10 installation. But Windows 10 runs in a small size. You can maximise the window, but you don't get full resolution.
 
 1. Enable graphics acceleration
@@ -219,9 +225,11 @@ At this point, if you click "Start", the virtual machine will launch and boot yo
 
  1. Start the Windows 10 virtual machine.
 
- 1. On the menu bar, "Devices" -> "Insert Guest Additions CD Image".
+ 1. On the virtual machine menu bar, "Devices" -> "Insert Guest Additions CD Image".
 
- 1. A dialogue will tell you that no CD is present and whether you wish to download from the internet. Click "Download", and then "Insert".
+ 1. A dialogue will tell you that no CD is present and whether you wish to download from the internet. Click "Download", and then "Insert". This *doesn't* install the guest additions, only mounts the ISO as a CD.
+
+ 1. Log into Windows. Open the File Explorer, "This PC" -> "CD Drive (D:)". Double-click on `VBoxWindowsAdditions.exe`. Follow the installation process, that at the end will ask to reboot Windows.
 
 
 
@@ -231,7 +239,7 @@ At this point, if you click "Start", the virtual machine will launch and boot yo
 
 Suspend works, but after waking up
 
-* the graphics are messed up. The desktop will show blocks of random colours
+* the graphics are a bit messed up (the machine is still usable). The desktop will show blocks of random colours
 * bluetooth stops working. `sudo service bluetooth restart` doesn't solve the problem
 
 You can reset the broken functionality by logging out and in again.
