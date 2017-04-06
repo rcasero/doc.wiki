@@ -1,9 +1,6 @@
 **DISCLAIMER: These are my personal notes for experiments with my own laptop. These instructions could cause data loss, damage to your system, or even your system becoming unusable. Use at your own risk.**
 
-These are my notes to get Ubuntu working on a Dell XPS 15 (9560, early 2017). At this point, I have Ubuntu 16.10 running, dual boot with Windows 10 Pro, and it works fine.
-
-Getting it to work is not rocket science, but it's not trivial either. You need to be a bit comfortable with linux and the command line. 
-
+These are my notes to get Ubuntu working on a Dell XPS 15 (9560, early 2017). At this point, I have Ubuntu 16.10 running, dual boot with Windows 10 Pro, and it works fine. I can also run the Windows 10 Pro (guest) from Ubuntu (host) as a virtual machine. I.e. I can choose whether I want to boot Windows natively, or as a virtual machine from Ubuntu.
 
 ## Useful links
 
