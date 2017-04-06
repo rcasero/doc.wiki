@@ -2,9 +2,14 @@
 
 These are my notes to get Ubuntu working on a Dell XPS 15 (9560, early 2017). At this point, I have Ubuntu 16.10 running, dual boot with Windows 10 Pro, and it works fine. I can also run the Windows 10 Pro (guest) from Ubuntu (host) as a virtual machine. I.e. I can choose whether I want to boot Windows natively, or as a virtual machine from Ubuntu.
 
-However, at this point, when Windows runs as a virtual machine on Ubuntu, I cannot make it full size and full resolution.
+However, at this point
 
-Also, Office detects a hardware change and asks for re-reistration when you boot Windows natively or as a virtual machine, rather than being valid for both. And when you run Windows natively and launch Office, it removes the dual boot (see below for easy solution).
+1. Windows runs as a virtual machine on Ubuntu, I cannot make it full size and full resolution.
+
+1. If you activate Office e.g. natively on Windows, and then boot Windows as a virtual machine, Office detects a hardware change and asks for reactivation. The same happens if you activate in the virtual machine and then boot natively. Because Office will allow internet reactivation only a couple of times before requiring a long telephone activation, you are limited to using Office only either natively or on the virtual machine.
+
+1. Sometimes the dual boot disappears and the laptop will boot Windows directly (see below for easy fix).
+
 
 # Table of Contents
 
@@ -133,7 +138,7 @@ Basically, we are going to install VirtualBox in Ubuntu and follow GreenAsh's [R
 
 First, we want to install VirtualBox
 
-1. Install [VirtualBox](https://www.virtualbox.org/), the dkms package to ensure that the VirtualBox host kernel modules (vboxdrv, vboxnetflt and vboxnetadp) are properly updated if the linux kernel version changes during the next apt-get upgrade, and the [Oracle VM VirtualBox Extension Pack](https://www.virtualbox.org/wiki/Downloads) so that we can mount USB 2.0 and 3.0 devices, and other extended functionality.
+1. Install [VirtualBox](https://www.virtualbox.org/) (5.1.6 at the time of this writing), the dkms package to ensure that the VirtualBox host kernel modules (vboxdrv, vboxnetflt and vboxnetadp) are properly updated if the linux kernel version changes during the next apt-get upgrade, and the [Oracle VM VirtualBox Extension Pack](https://www.virtualbox.org/wiki/Downloads) so that we can mount USB 2.0 and 3.0 devices, and other extended functionality.
 
        sudo apt-get install virtualbox virtualbox-guest-dkms virtualbox-ext-pack.
 
