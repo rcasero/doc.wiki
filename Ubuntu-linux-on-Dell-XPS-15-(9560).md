@@ -136,11 +136,28 @@ Basically, we are going to install VirtualBox in Ubuntu and follow GreenAsh's [R
 
 ### Prep work
 
-First, we want to install VirtualBox
+First, we want to install VirtualBox. Ubuntu provides a package `virtualbox` (5.1.6 at the time of this writing), but we want the latest version (5.1.18 at the time of this writing). For that, we are going to get the deb package `virtualbox-5.1` directly from the VirtualBox repository.
 
-1. Install [VirtualBox](https://www.virtualbox.org/) (5.1.6 at the time of this writing), the dkms package to ensure that the VirtualBox host kernel modules (vboxdrv, vboxnetflt and vboxnetadp) are properly updated if the linux kernel version changes during the next apt-get upgrade, and the [Oracle VM VirtualBox Extension Pack](https://www.virtualbox.org/wiki/Downloads) so that we can mount USB 2.0 and 3.0 devices, and other extended functionality.
+1. From the Ubuntu dash, "Software & Updates" -> "Other software" -> "Add". Following the [VirtualBox linux downloads instructions](https://www.virtualbox.org/wiki/Linux_Downloads), we add the deb source
 
-       sudo apt-get install virtualbox virtualbox-guest-dkms virtualbox-ext-pack.
+       deb http://download.virtualbox.org/virtualbox/debian yakkety contrib
+
+1. Download and register the keys for the repository
+
+       wget -q https://www.virtualbox.org/download/oracle_vbox_2016.asc -O- | sudo apt-key add -
+       wget -q https://www.virtualbox.org/download/oracle_vbox.asc -O- | sudo apt-key add -
+
+1. Refresh the list of packages, and install the latest version of VirtualBox and the [Oracle VM VirtualBox Extension Pack](https://www.virtualbox.org/wiki/Downloads) so that we can mount USB 2.0 and 3.0 devices, and other extended functionality.
+
+       sudo apt-get update
+       sudo apt-get install virtualbox-5.1 virtualbox-ext-pack
+
+1. **Troubleshooting:** If you had `virtualbox` installed, and have replaced it by `virtualbox-5.1`, when you try to start an existing virtual machine, you are going to get an error message saying that the VirtualBox kernel modules don't match the VirtualBox version. All you have to do is remove the old modules and rebuild them
+
+       sudo rmmod vboxnetadp vboxnetflt vboxpci vboxdrv
+       sudo /sbin/rcvboxdrv setup
+
+1. Because `virtualbox-ext-pack` is the extension pack of the older 5.1.6 VirtualBox, when you launch VirtualBox, you'll be asked whether you want to upgrade the Extension pack to 5.1.18. Accept and follow the upgrade process.
 
 1. Add yourself as a VirtualBox user and to the `disk` group by running on a terminal
 
