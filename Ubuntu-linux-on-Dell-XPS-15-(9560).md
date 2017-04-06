@@ -133,25 +133,9 @@ Basically, we are going to install VirtualBox in Ubuntu and follow GreenAsh's [R
 
 First, we want to install VirtualBox
 
-1. Install [VirtualBox](https://www.virtualbox.org/)
+1. Install [VirtualBox](https://www.virtualbox.org/), the dkms package to ensure that the VirtualBox host kernel modules (vboxdrv, vboxnetflt and vboxnetadp) are properly updated if the linux kernel version changes during the next apt-get upgrade, and the [Oracle VM VirtualBox Extension Pack](https://www.virtualbox.org/wiki/Downloads) so that we can mount USB 2.0 and 3.0 devices, and other extended functionality.
 
-       sudo apt-get install virtualbox virtualbox-guest-dkms
-
-1. Launch VirtualBox
-
-Now we install the Extension Pack so that we can mount USB 2.0 and 3.0 devices, and other extended functionality.
-
-1. Install the [Oracle VM VirtualBox Extension Pack](https://www.virtualbox.org/wiki/Downloads) that corresponds to your version of VirtualBox (look for it in the page, or it may be in "Old version"). For example, I have VirtualBox 5.1.6. 
-
- 1. I go to "VirtualBox Older builds" -> "VirtualBox 5.1 (active maintenance)". 
-
- 1. I look for section "VirtualBox 5.1.6", and download the "Extension pack". 
-
- 1. This downloads the file `Oracle_VM_VirtualBox_Extension_Pack-5.1.6-110634a.vbox-extpack`.
-
- 1. Click on the file, which gives you the option to install the Extension Pack. Click on "Install".
-
- 1. Accept the licence and provide your password.
+       sudo apt-get install virtualbox virtualbox-guest-dkms virtualbox-ext-pack.
 
 1. Add yourself as a VirtualBox user and to the `disk` group by running on a terminal
 
@@ -231,7 +215,9 @@ At this point, if you click "Start", the virtual machine will launch and boot yo
 
  1. Log into Windows. Open the File Explorer, "This PC" -> "CD Drive (D:)". Double-click on `VBoxWindowsAdditions.exe`. Follow the installation process, that at the end will ask to reboot Windows.
 
+ 1. Shut down the virtual machine and close VirtualBox. From a terminal create a custom video mode
 
+       VBoxManage setextradata "Windows_10_Pro" "CustomVideoMode1" "1920x1080x24"
 
 # Outstanding problems
 
