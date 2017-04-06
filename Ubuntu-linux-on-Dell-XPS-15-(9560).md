@@ -207,7 +207,23 @@ If you try to boot now, you'll get a "FATAL! No bootable medium found" error. So
 
 1. Now select "System", and check "Enable EFI (special OSes only)".
 
-At this point, if you click "Start", the virtual machine will launch and boot your Windows 10 installation.
+At this point, if you click "Start", the virtual machine will launch and boot your Windows 10 installation. But Windows 10 runs in a small size. You can maximise the window, but you don't get full resolution.
+
+1. Enable graphics acceleration
+
+ 1. In VirtualBox, select the Windows 10 Pro virtual machine, "Settings" -> "Display", and check "Enable 3D acceleration" and "Enable 2D video acceleration".
+
+ 1. Increase video memory to 256 MB.
+
+1. Install Guest Additions
+
+ 1. Start the Windows 10 virtual machine.
+
+ 1. On the menu bar, "Devices" -> "Insert Guest Additions CD Image".
+
+ 1. A dialogue will tell you that no CD is present and whether you wish to download from the internet. Click "Download", and then "Insert".
+
+
 
 # Outstanding problems
 
