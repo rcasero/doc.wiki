@@ -2,6 +2,10 @@
 
 These are my notes to get Ubuntu working on a Dell XPS 15 (9560, early 2017). At this point, I have Ubuntu 16.10 running, dual boot with Windows 10 Pro, and it works fine. I can also run the Windows 10 Pro (guest) from Ubuntu (host) as a virtual machine. I.e. I can choose whether I want to boot Windows natively, or as a virtual machine from Ubuntu.
 
+However, at this point, when Windows runs as a virtual machine on Ubuntu, I cannot make it full size and full resolution.
+
+Also, Office detects a hardware change and asks for re-reistration when you boot Windows natively or as a virtual machine, rather than being valid for both. And when you run Windows natively and launch Office, it removes the dual boot (see below for easy solution).
+
 ## Useful links
 
 * [Dell Windows Recovery Image](http://www.dell.com/support/home/us/en/19/Drivers/OSISO/WT64A). Create Windows installation media for your Dell device
