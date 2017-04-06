@@ -6,6 +6,22 @@ However, at this point, when Windows runs as a virtual machine on Ubuntu, I cann
 
 Also, Office detects a hardware change and asks for re-reistration when you boot Windows natively or as a virtual machine, rather than being valid for both. And when you run Windows natively and launch Office, it removes the dual boot (see below for easy solution).
 
+# Table of Contents
+
+   * [Installation steps](#installation-steps)
+      * [Prep work with Windows](#prep-work-with-windows)
+      * [Installing Ubuntu](#installing-ubuntu)
+      * [Upgrading things](#upgrading-things)
+         * [Graphics card driver](#graphics-card-driver)
+      * [Fixing problems](#fixing-problems)
+         * [Touchpad](#touchpad)
+         * [Windows update removes your dual boot](#windows-update-removes-your-dual-boot)
+      * [Run your native Windows 10 Pro install as guest on VirtualBox with Ubuntu as host](#run-your-native-windows-10-pro-install-as-guest-on-virtualbox-with-ubuntu-as-host)
+   * [Outstanding problems](#outstanding-problems)
+      * [Suspend](#suspend)
+      * [Booting Windows alternatively natively or as virtual machine makes Office 2013 detect a hardware change and ask for re-registration](#booting-windows-alternatively-natively-or-as-virtual-machine-makes-office-2013-detect-a-hardware-change-and-ask-for-re-registration)
+   * [References](#references)
+
 # Installation steps
 
 ## Prep work with Windows
