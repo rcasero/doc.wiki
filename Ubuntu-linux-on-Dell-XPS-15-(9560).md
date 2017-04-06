@@ -199,3 +199,7 @@ If you try to boot now, you'll get a "FATAL! No bootable medium found" error. So
 1. Now select "System", and check "Enable EFI (special OSes only)".
 
 At this point, if you click "Start", the virtual machine will launch and boot your Windows 10 installation.
+
+## Further reading
+
+https://mazimi.wordpress.com/2007/07/11/getting-around-windows-activation-when-virtualizing/
