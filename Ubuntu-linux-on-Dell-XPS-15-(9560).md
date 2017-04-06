@@ -109,23 +109,15 @@ Suspend works, but after waking up
 
 You can reset the broken functionality by logging out and in again.
 
-## Install Windows 10 Pro as guest on VirtualBox with Ubuntu as host
+### Booting Windows alternatively natively or as virtual machine makes Office 2013 detect a hardware change and ask for re-registration
 
-### Creating the recovery disk
+https://mazimi.wordpress.com/2007/07/11/getting-around-windows-activation-when-virtualizing/
 
-1. Boot the laptop into Windows from the dual boot menu.
-
-1. [Create a Dell Windows Recovery Image on a USB stick](http://www.dell.com/support/home/us/en/19/Drivers/OSISO/WT64A).
-
-1. Restart the laptop, and this time boot into Ubuntu.
-
-1. Launch "Disks" from the dash. This will show your internal drive and the USB stick that you have just created. 
-
-1. Click on the USB drive, and then click on the top-right menu, and select "Create Disk Image". Name the image file e.g. `windows_recovery.iso` and place it in `Downloads`. 
-
-### Running the pre-installed Windows 10 Pro from Ubuntu as a raw disk using VirtualBox
+## Run your native Windows 10 Pro install as guest on VirtualBox with Ubuntu as host
 
 **DISCLAIMER: The instructions in this section are particularly dangerous, and can corrupt or destroy your system. If you use these instructions, it's really at your own risk.**
+
+Usually, in VirtualBox you create a virtual disk where you install your guest operating system (e.g. Windows 10 Pro). Everything runs "inside a virtual box". However, here we want to do something different. We want to boot the native Windows 10 Pro the laptop comes with from Ubuntu.
 
 Basically, we are going to install VirtualBox in Ubuntu and follow GreenAsh's [Running a real Windows install in VirtualBox on Linux](http://greenash.net.au/thoughts/2016/02/running-a-real-windows-install-in-virtualbox-on-linux/) instructions, slightly modified and with a couple of extra steps at the end.
 
@@ -203,7 +195,3 @@ If you try to boot now, you'll get a "FATAL! No bootable medium found" error. So
 1. Now select "System", and check "Enable EFI (special OSes only)".
 
 At this point, if you click "Start", the virtual machine will launch and boot your Windows 10 installation.
-
-## Further reading
-
-https://mazimi.wordpress.com/2007/07/11/getting-around-windows-activation-when-virtualizing/
