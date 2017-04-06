@@ -124,7 +124,7 @@ This will recover the dual boot.
 
 **DISCLAIMER: The instructions in this section are particularly dangerous, and can corrupt or destroy your system. If you use these instructions, it's really at your own risk.**
 
-Usually, in VirtualBox you create a virtual disk where you install your guest operating system (e.g. Windows 10 Pro). Everything runs "inside a virtual box". However, here we want to do something different. We want to boot the native Windows 10 Pro the laptop comes with from Ubuntu.
+Usually, in VirtualBox you create a virtual disk where you install your guest operating system (e.g. Windows 10 Pro). Everything runs "inside a virtual box". However, here we want to do something different. We want to run the pre-installed *native* Windows 10 Pro on top of Ubuntu.
 
 Basically, we are going to install VirtualBox in Ubuntu and follow GreenAsh's [Running a real Windows install in VirtualBox on Linux](http://greenash.net.au/thoughts/2016/02/running-a-real-windows-install-in-virtualbox-on-linux/) instructions, slightly modified and with a couple of extra steps at the end.
 
@@ -148,7 +148,7 @@ The reason is that the Guest Additions silently fail to work with the default Ub
        sudo apt-get update
        sudo apt-get install virtualbox-5.1 virtualbox-ext-pack
 
-1. **Troubleshooting:** If you had `virtualbox` installed, and have replaced it by `virtualbox-5.1`, when you try to start an existing virtual machine, you are going to get an error message saying that the VirtualBox kernel modules don't match the VirtualBox version. All you have to do is remove the old modules and rebuild them
+1. **Troubleshooting:** If you had `virtualbox` installed, and have replaced it by `virtualbox-5.1`, when you try to start an existing virtual machine, you are going to get an error message saying that the VirtualBox kernel modules don't match the VirtualBox version. All you have to do is [remove the old modules and rebuild them](http://askubuntu.com/a/873471)
 
        sudo rmmod vboxnetadp vboxnetflt vboxpci vboxdrv
        sudo /sbin/rcvboxdrv setup
@@ -245,6 +245,16 @@ Now we can use the laptop's screen at full specs for the Windows 10 virtual mach
 
 With this settings, the whole screen will display a Windows 10 Pro session, indistinguishable from running Windows natively, except for a thin gray line at the bottom that corresponds to a VirtualBox pull-up menu.
 
+### Bidirectional interaction between Ubuntu host and Windows guest
+
+1. Launch VirtualBox with the virtual machine shut down.
+
+1. Go to "Settings" -> "General" -> "Advanced". 
+
+1. Select "Bidirectional" for "Shared Clipboard". This enables copying something in Ubuntu and pasting to Windows, or vice versa.
+
+1. Select "Bidirectional" for "Drag'n'Drop". This enables dragging a file from the Ubuntu file manager, and drop it in Windows, making a copy. For me, this works from Ubuntu to Windows, but not the other way around.
+
 # Outstanding problems
 
 ## Suspend
@@ -258,7 +268,22 @@ You can reset the broken functionality by logging out and in again.
 
 ## Booting Windows alternatively as native or as virtual machine makes Office 2013 detect a hardware change and ask for re-activation (you only have a couple of online activations before you have to go through a slow phone process, so you probably want to stick to running Office either natively or on the virtual machine).
 
-https://mazimi.wordpress.com/2007/07/11/getting-around-windows-activation-when-virtualizing/
+Possible source of information (I have only skimmed it): https://mazimi.wordpress.com/2007/07/11/getting-around-windows-activation-when-virtualizing/
+
+## Drag'n'Drop from Windows to Linux not working
+
+At this moment, when I try to drag a file from the Windows guest to the Ubuntu host, I get an error
+
+    Drag and drop operation from guest to host failed.
+    Drag and drop error from guest (VERR_FILE_NOT_FOUND).
+    
+    Result Code: 
+    VBOX_E_IPRT_ERROR (0x80BB0005)
+    Component: 
+    GuestWrap
+    Interface: 
+    IGuest {13a11514-402e-022e-6180-c3944de3f9c8}
+
 
 # References
 
