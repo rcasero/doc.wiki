@@ -1,14 +1,8 @@
 **DISCLAIMER: These are my personal notes for experiments with my own laptop. These instructions could cause data loss, damage to your system, or even your system becoming unusable. Use at your own risk.**
 
-These are my notes to get Ubuntu working on a Dell XPS 15 (9560, early 2017). At this point, I have Ubuntu 16.10 running, dual boot with Windows 10 Pro, and it works fine. I can also run the Windows 10 Pro (guest) from Ubuntu (host) as a virtual machine. I.e. I can choose whether I want to boot Windows natively, or as a virtual machine from Ubuntu.
+These are my notes to get Ubuntu working on a Dell XPS 15 (9560, early 2017). At this point, I have Ubuntu 16.10 running, dual boot with Windows 10 Pro, and it works fine. I can also run the Windows 10 Pro (guest) from Ubuntu (host) as a virtual machine, at full resolution. I.e. I can choose whether I want to boot Windows natively, or as a virtual machine from Ubuntu.
 
-However, at this point
-
-1. Windows runs as a virtual machine on Ubuntu, I cannot make it full size and full resolution.
-
-1. If you activate Office e.g. natively on Windows, and then boot Windows as a virtual machine, Office detects a hardware change and asks for reactivation. The same happens if you activate in the virtual machine and then boot natively. Because Office will allow internet reactivation only a couple of times before requiring a long telephone activation, you are limited to using Office only either natively or on the virtual machine.
-
-1. Sometimes the dual boot disappears and the laptop will boot Windows directly (see below for easy fix).
+However, at this point there are a couple of [outstanding problems](#outstanding-problems) with suspend and trying to run Office both natively and on the virtual machine. Also, sometimes [the dual boot disappears and the laptop will boot Windows directly](#windows-update-removes-your-dual-boot) (see below for easy fix).
 
 
 # Table of Contents
@@ -138,6 +132,8 @@ Basically, we are going to install VirtualBox in Ubuntu and follow GreenAsh's [R
 
 First, we want to install VirtualBox. Ubuntu provides a package `virtualbox` (5.1.6 at the time of this writing), but we want the latest version (5.1.18 at the time of this writing). For that, we are going to get the deb package `virtualbox-5.1` directly from the VirtualBox repository.
 
+The reason is that the Guest Additions silently fail to work with the default Ubuntu 16.10 version, thus preventing us from resizing the Windows virtual machine to full resolution and full screen.
+
 1. From the Ubuntu dash, "Software & Updates" -> "Other software" -> "Add". Following the [VirtualBox linux downloads instructions](https://www.virtualbox.org/wiki/Linux_Downloads), we add the deb source
 
        deb http://download.virtualbox.org/virtualbox/debian yakkety contrib
@@ -157,7 +153,7 @@ First, we want to install VirtualBox. Ubuntu provides a package `virtualbox` (5.
        sudo rmmod vboxnetadp vboxnetflt vboxpci vboxdrv
        sudo /sbin/rcvboxdrv setup
 
-1. Because `virtualbox-ext-pack` is the extension pack of the older 5.1.6 VirtualBox, when you launch VirtualBox, you'll be asked whether you want to upgrade the Extension pack to 5.1.18. Accept and follow the upgrade process.
+1. Because `virtualbox-ext-pack` is the extension pack of the older 5.1.6 VirtualBox, when you launch VirtualBox, you may be asked whether you want to upgrade the Extension pack to 5.1.18. If so, accept and follow the upgrade process.
 
 1. Add yourself as a VirtualBox user and to the `disk` group by running on a terminal
 
@@ -219,27 +215,35 @@ If you try to boot now, you'll get a "FATAL! No bootable medium found" error. So
 
 ### Enabling full resolution for the guest Windows 10 Pro virtual machine
 
-At this point, if you click "Start", the virtual machine will launch and boot your Windows 10 installation. But Windows 10 runs in a small size. You can maximise the window, but you don't get full resolution.
+We are going to enable graphics acceleration and provide enough video memory for full resolution.
 
-1. Enable graphics acceleration
+1. In VirtualBox, select the Windows 10 Pro virtual machine, "Settings" -> "Display", and check "Enable 3D acceleration" and "Enable 2D video acceleration".
 
- 1. In VirtualBox, select the Windows 10 Pro virtual machine, "Settings" -> "Display", and check "Enable 3D acceleration" and "Enable 2D video acceleration".
+1. Increase video memory to 256 MB.
 
- 1. Increase video memory to 256 MB.
+At this point, if you click "Start", the virtual machine will launch and boot your Windows 10 installation. But Windows 10 runs in a small size. To be able to increase the resolution, we need the Guest Additions.
 
-1. Install Guest Additions
+1. Start the Windows 10 virtual machine.
 
- 1. Start the Windows 10 virtual machine.
+1. On the virtual machine menu bar, "Devices" -> "Insert Guest Additions CD Image".
 
- 1. On the virtual machine menu bar, "Devices" -> "Insert Guest Additions CD Image".
+1. A dialogue will tell you that no CD is present and whether you wish to download from the internet. Click "Download", and then "Insert". This *doesn't* install the guest additions, only mounts the ISO as a CD.
 
- 1. A dialogue will tell you that no CD is present and whether you wish to download from the internet. Click "Download", and then "Insert". This *doesn't* install the guest additions, only mounts the ISO as a CD.
+1. Log into Windows. Open the File Explorer, "This PC" -> "CD Drive (D:)". Double-click on `VBoxWindowsAdditions.exe`. Follow the installation process, that at the end will ask to reboot Windows.
 
- 1. Log into Windows. Open the File Explorer, "This PC" -> "CD Drive (D:)". Double-click on `VBoxWindowsAdditions.exe`. Follow the installation process, that at the end will ask to reboot Windows.
-
- 1. Shut down the virtual machine and close VirtualBox. From a terminal create a custom video mode
+1. Shut down the virtual machine and close VirtualBox. From a terminal create a custom video mode (1920x1080 is the screen resolution, and 24 is the colour-depth in bits)
 
        VBoxManage setextradata "Windows_10_Pro" "CustomVideoMode1" "1920x1080x24"
+
+Now we can use the laptop's screen at full specs for the Windows 10 virtual machine. This only needs to be done once, as afterwards every time we start the virtual machine, it'll remember the settings.
+
+1. Launch VirtualBox and start the Windows 10 virtual machine.
+
+1. In the menu, select "View" -> "Virtual Screen 1" -> "Resize to 1920x1080".
+
+1. "View" -> "Full screen mode".
+
+With this settings, the whole screen will display a Windows 10 Pro session, indistinguishable from running Windows natively, except for a thin gray line at the bottom that corresponds to a VirtualBox pull-up menu.
 
 # Outstanding problems
 
@@ -252,7 +256,7 @@ Suspend works, but after waking up
 
 You can reset the broken functionality by logging out and in again.
 
-## Booting Windows alternatively as native or as virtual machine makes Office 2013 detect a hardware change and ask for re-registration
+## Booting Windows alternatively as native or as virtual machine makes Office 2013 detect a hardware change and ask for re-activation (you only have a couple of online activations before you have to go through a slow phone process, so you probably want to stick to running Office either natively or on the virtual machine).
 
 https://mazimi.wordpress.com/2007/07/11/getting-around-windows-activation-when-virtualizing/
 
