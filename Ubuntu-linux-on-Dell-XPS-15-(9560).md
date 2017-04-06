@@ -6,11 +6,7 @@ However, at this point, when Windows runs as a virtual machine on Ubuntu, I cann
 
 Also, Office detects a hardware change and asks for re-reistration when you boot Windows natively or as a virtual machine, rather than being valid for both. And when you run Windows natively and launch Office, it removes the dual boot (see below for easy solution).
 
-## Useful links
-
-* [Dell Windows Recovery Image](http://www.dell.com/support/home/us/en/19/Drivers/OSISO/WT64A). Create Windows installation media for your Dell device
-
-* [Ubuntu on Dell XPS 15 9560 (Early 2017)](https://bbs.archlinux.org/viewtopic.php?id=223056)
+# Installation steps
 
 ## Prep work with Windows
 
@@ -33,6 +29,8 @@ Also, Office detects a hardware change and asks for re-reistration when you boot
    1. "Start" -> "Windows System" -> "Control Panel" -> "Device Manager". Check that the "IDE ATA/ATAPI controller" is "Intel(R) 100 Series/C230 Chipset Family SATA AHCI Controller"
    1. Reboot normally. This should boot into the regular Window 10
    1. If you reboot and go into the BIOS, SATA Operation should still be AHCI
+
+1. Create a [Windows recovery USB stick](http://www.dell.com/support/home/us/en/19/Drivers/OSISO/WT64A) so that we can reset the laptop to factory settings if things go wrong.
 
 ## Installing Ubuntu
 
@@ -97,21 +95,6 @@ After updating Windows, or installing a program, you may lose the dual boot (i.e
     sudo grub-install
 
 This will recover the dual boot.
-
-## Outstanding problems
-
-### Suspend
-
-Suspend works, but after waking up
-
-* the graphics are messed up. The desktop will show blocks of random colours
-* bluetooth stops working. `sudo service bluetooth restart` doesn't solve the problem
-
-You can reset the broken functionality by logging out and in again.
-
-### Booting Windows alternatively natively or as virtual machine makes Office 2013 detect a hardware change and ask for re-registration
-
-https://mazimi.wordpress.com/2007/07/11/getting-around-windows-activation-when-virtualizing/
 
 ## Run your native Windows 10 Pro install as guest on VirtualBox with Ubuntu as host
 
@@ -195,3 +178,22 @@ If you try to boot now, you'll get a "FATAL! No bootable medium found" error. So
 1. Now select "System", and check "Enable EFI (special OSes only)".
 
 At this point, if you click "Start", the virtual machine will launch and boot your Windows 10 installation.
+
+# Outstanding problems
+
+## Suspend
+
+Suspend works, but after waking up
+
+* the graphics are messed up. The desktop will show blocks of random colours
+* bluetooth stops working. `sudo service bluetooth restart` doesn't solve the problem
+
+You can reset the broken functionality by logging out and in again.
+
+## Booting Windows alternatively natively or as virtual machine makes Office 2013 detect a hardware change and ask for re-registration
+
+https://mazimi.wordpress.com/2007/07/11/getting-around-windows-activation-when-virtualizing/
+
+# References
+
+1. [Ubuntu on Dell XPS 15 9560 (Early 2017)](https://bbs.archlinux.org/viewtopic.php?id=223056)
