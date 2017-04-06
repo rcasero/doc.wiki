@@ -36,14 +36,23 @@ Also, Office detects a hardware change and asks for re-reistration when you boot
    * Graphics card: nVidia n17P-G0
 
 1. Change SATA Operation so that Ubuntu can see the SSD
+
    1. Login into Windows 10, and set up Safe Mode: "Change advanced Startup Options" -> "Restart Now" -> "Troubleshoot" > "Advanced options" > "Startup Settings" > "Restart"
+
    1. Boot laptop and press F12 -> BIOS Setup
+
    1. System Configuration -> SATA Operation
+
    1. Change SATA Operation from "RAID On" to "AHCI"
+
    1. Apply and Exit. This will reboot the laptop, and provide several boot options
+
    1. Choose "4. Safe Mode"
+
    1. "Start" -> "Windows System" -> "Control Panel" -> "Device Manager". Check that the "IDE ATA/ATAPI controller" is "Intel(R) 100 Series/C230 Chipset Family SATA AHCI Controller"
+
    1. Reboot normally. This should boot into the regular Window 10
+
    1. If you reboot and go into the BIOS, SATA Operation should still be AHCI
 
 1. Create a [Windows recovery USB stick](http://www.dell.com/support/home/us/en/19/Drivers/OSISO/WT64A) so that we can reset the laptop to factory settings if things go wrong.
@@ -128,13 +137,18 @@ First, we want to install VirtualBox
 
 1. Launch VirtualBox
 
-Now we install the Extension Pack (Guest additions) so that we can mount USB 2.0 and 3.0 devices, and other extended functionality.
+Now we install the Extension Pack so that we can mount USB 2.0 and 3.0 devices, and other extended functionality.
 
-1. Install the [Oracle VM VirtualBox Extension Pack](https://www.virtualbox.org/wiki/Downloads) that corresponds to your version of VirtualBox (it may be an "Old version"). For example, I have VirtualBox 5.1.6. 
+1. Install the [Oracle VM VirtualBox Extension Pack](https://www.virtualbox.org/wiki/Downloads) that corresponds to your version of VirtualBox (look for it in the page, or it may be in "Old version"). For example, I have VirtualBox 5.1.6. 
+
  1. I go to "VirtualBox Older builds" -> "VirtualBox 5.1 (active maintenance)". 
+
  1. I look for section "VirtualBox 5.1.6", and download the "Extension pack". 
+
  1. This downloads the file `Oracle_VM_VirtualBox_Extension_Pack-5.1.6-110634a.vbox-extpack`.
+
  1. Click on the file, which gives you the option to install the Extension Pack. Click on "Install".
+
  1. Accept the licence and provide your password.
 
 1. Add yourself as a VirtualBox user and to the `disk` group by running on a terminal
