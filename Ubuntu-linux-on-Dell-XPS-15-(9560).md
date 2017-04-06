@@ -80,6 +80,20 @@ Moving your hand near the touchpad can cause the mouse pointer jump to the botto
     sudo apt-get remove --purge xserver-xorg-input-synaptics
     sudo reboot
 
+### Windows update removes your dual boot
+
+After updating Windows, or installing a program, you may lose the dual boot (i.e. Windows boots without giving you the option to choose between Ubuntu or Windows). This is very easy to fix.
+
+1. Reboot the machine.
+
+1. Press F12 when the Dell logo appears. Apart from the BIOS options, at the top you'll be given the option to boot in Windows or Ubuntu. Select Ubuntu.
+
+1. Log in, and run in a terminal
+
+    sudo grub-install
+
+This will recover the dual boot.
+
 ## Outstanding problems
 
 ### Suspend
