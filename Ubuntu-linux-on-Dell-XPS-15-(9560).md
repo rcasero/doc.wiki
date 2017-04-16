@@ -101,11 +101,18 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 
 ### Graphics card driver
 
-By default, Ubuntu uses the noveau driver. You can switch to the nVidia driver
+By default, Ubuntu uses the noveau driver. You can switch to the nVidia driver by launching "Additional drivers" from the dash, waiting for GUI to search for proprietary drivers, and then clicking on the nVidia driver, or using the command line. For example, to install v375 of the nVidia driver,
 
     sudo apt-get install nvidia-375
 
 This will ask you for permission to deactivate Safe Booting, as it's a third-party driver. You'll have to provide a password, the system will reboot, boot up into a configuration mode that will ask whether you want to deactivate Safe Booting, and ask for said password.
+
+To avoid corruption of the window manager after resuming from suspend, you need v381 of the driver. This is not in the regular repository of Ubuntu 17.04 at the time of this writing. To install the latest versions of the nVidia drivers, first you have to add the graphics team repositories
+
+    sudo add-apt-repository ppa:graphics-drivers/ppa
+    sudo apt-get update
+
+The, launching "Additional drivers" from the dash will provide more options, in particular v381.09. Select and click "Apply changes".
 
 The nVidia driver seems to work fine, and provides GPU acceleration. (See [Suspend](https://github.com/rcasero/doc/wiki/Ubuntu-linux-on-Dell-XPS-15-(9560)#suspend) for problems with waking up after suspend).
 
