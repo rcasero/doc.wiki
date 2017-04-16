@@ -6,7 +6,7 @@ I originally started with [Ubuntu 16.04 LTS](http://releases.ubuntu.com/16.04/).
 
 At this point, I have Ubuntu running, encrypted home directory, dual boot with Windows 10 Pro, and it works fine. I can also run the Windows 10 Pro (guest) from Ubuntu (host) as a virtual machine, at full resolution. I.e. I can choose whether I want to boot Windows natively, or as a virtual machine from Ubuntu. I also have a shared folder so that Windows (as virtual machine) can access my linux encrypted home directory. This way, all the data and documents can live on the Ubuntu partition and I don't need to allocate extra space for data in the Windows partition.
 
-However, there are a couple of small [outstanding problems](#outstanding-problems) with suspend, trying to run Office both natively and on the virtual machine, and drag'n'drop from Windows to Ubuntu. Also, sometimes [the dual boot disappears and the laptop will boot Windows directly](#windows-update-removes-your-dual-boot) (see below for easy fix).
+However, there are a couple of small [outstanding problems](#outstanding-problems) trying to run Office both natively and on the virtual machine, and drag'n'drop from Windows to Ubuntu. Also, sometimes [the dual boot disappears and the laptop will boot Windows directly](#windows-update-removes-your-dual-boot) (but see below for easy fix).
 
 
 # Table of Contents
@@ -26,7 +26,6 @@ However, there are a couple of small [outstanding problems](#outstanding-problem
          * [Bidirectional interaction between Ubuntu host and Windows guest](#bidirectional-interaction-between-ubuntu-host-and-windows-guest)
          * [Shared folders](#shared-folders)
    * [Outstanding problems](#outstanding-problems)
-      * [Suspend](#suspend)
       * [Office detects hardware change when booting natively/virtual machine](#office-detects-hardware-change-when-booting-nativelyvirtual-machine)
       * [Drag'n'Drop from Windows to Linux not working](#dragndrop-from-windows-to-linux-not-working)
    * [References](#references)
@@ -112,9 +111,9 @@ To avoid corruption of the window manager after resuming from suspend, you need 
     sudo add-apt-repository ppa:graphics-drivers/ppa
     sudo apt-get update
 
-The, launching "Additional drivers" from the dash will provide more options, in particular v381.09. Select and click "Apply changes".
+Now launching "Additional drivers" from the dash will provide more options, in particular v381.09. Select and click "Apply changes".
 
-The nVidia driver seems to work fine, and provides GPU acceleration. (See [Suspend](https://github.com/rcasero/doc/wiki/Ubuntu-linux-on-Dell-XPS-15-(9560)#suspend) for problems with waking up after suspend).
+The nVidia driver seems to work fine, and provides GPU acceleration. It also solves the window manager corruption after resuming from suspend caused by previous versions of the driver.
 
 ## Fixing problems
 
@@ -300,17 +299,6 @@ With this settings, the whole screen will display a Windows 10 Pro session, indi
 1. Start the Windows 10 Pro virtual machine. In File Explorer now you have a `linux_$USER` folder assigned to unit `E:\`. This way, Windows can access the Ubuntu partition, so that you can store your data and documents there.
 
 # Outstanding problems
-
-## Suspend
-
-Suspend works, but after waking up
-
-* the graphics are a bit messed up (the machine is still usable). The desktop will show blocks of random colours
-* bluetooth stops working. `sudo service bluetooth restart` doesn't solve the problem
-* wifi may stop working and need `sudo service network-manager restart` to enable, plus then clicking on "Enable Wi-Fi"
-
-You can reset the broken functionality by logging out and in again.
-
 
 ## Office detects hardware change when booting natively/virtual machine
 
