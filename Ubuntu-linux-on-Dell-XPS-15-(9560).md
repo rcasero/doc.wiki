@@ -11,6 +11,7 @@ However, there are a couple of small [outstanding problems](#outstanding-problem
 
 # Table of Contents
 
+   * [Table of Contents](#table-of-contents)
    * [Installation steps](#installation-steps)
       * [Prep work with Windows](#prep-work-with-windows)
       * [Installing Ubuntu](#installing-ubuntu)
@@ -28,6 +29,7 @@ However, there are a couple of small [outstanding problems](#outstanding-problem
    * [Outstanding problems](#outstanding-problems)
       * [Office detects hardware change when booting natively/virtual machine](#office-detects-hardware-change-when-booting-nativelyvirtual-machine)
       * [Drag'n'Drop from Windows to Linux not working](#dragndrop-from-windows-to-linux-not-working)
+      * [Bluetooth stops working after suspend/resume](#bluetooth-stops-working-after-suspendresume)
    * [References](#references)
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
