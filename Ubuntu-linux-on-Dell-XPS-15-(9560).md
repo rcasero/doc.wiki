@@ -320,6 +320,39 @@ At this moment, when I try to drag a file from the Windows guest to the Ubuntu h
     Interface: 
     IGuest {13a11514-402e-022e-6180-c3944de3f9c8}
 
+## Bluetooth stops working after suspend/resume
+
+I'm currently using the [Microsoft Sculpt Comfort Mouse](https://www.microsoft.com/accessories/en-gb/products/mice/sculpt-comfort-mouse/h3s-00001) that connects via bluetooth to the laptop. 
+
+However, suspending/resuming the laptop crashes the bluetooth, and it cannot be brought back to life without rebooting.
+
+Manual bluetooth blocking/unblocking works, so user [Ferux suggested blocking the bluetooth before suspend, and unblocking afterwards](https://ubuntuforums.org/showthread.php?t=1387211&s=5c29b97fee86da059d1b27e61d5298eb&p=8728266#post8728266). However, I still get some problems after two suspend/resume in a row. Create the script with the right permissions and open it in an editor
+
+    cd /etc/pm/sleep.d
+    sudo touch 10_bluetooth
+    sudo chmod 0755 10_bluetooth
+    sudo emacs 10_bluetooth
+
+Then add the code
+
+    #!/bin/bash
+    #Code from http://ubuntuforums.org/showthread.php?t=1387211
+    
+    . /usr/lib/pm-utils/functions
+    
+    case "$1" in
+        hibernate|suspend)
+        rfkill block bluetooth
+        ;;
+        thaw|resume)
+        rfkill unblock bluetooth
+        ;;
+        *)
+        ;;
+    esac
+    
+    exit
+
 
 # References
 
