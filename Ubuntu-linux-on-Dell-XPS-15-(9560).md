@@ -328,7 +328,7 @@ I'm currently using the [Microsoft Sculpt Comfort Mouse](https://www.microsoft.c
 
 However, suspending/resuming the laptop crashes the bluetooth, and it cannot be brought back to life without rebooting.
 
-Manual bluetooth blocking/unblocking works, so user [Ferux suggested blocking the bluetooth before suspend, and unblocking afterwards](https://ubuntuforums.org/showthread.php?t=1387211&s=5c29b97fee86da059d1b27e61d5298eb&p=8728266#post8728266). However, I still get some problems after two suspend/resume in a row. Create the script with the right permissions and open it in an editor
+Manual bluetooth blocking/unblocking works, so user [rpress suggested blocking the bluetooth before suspend, and unblocking afterwards, and also killing and reloading module `btusb`](https://ubuntuforums.org/showthread.php?t=1387211&p=12464999#post12464999). Create the script with the right permissions and open it in an editor
 
     cd /etc/pm/sleep.d
     sudo touch 10_bluetooth
@@ -344,17 +344,21 @@ Then add the code
     
     case "$1" in
         hibernate|suspend)
-        rfkill block bluetooth
-        ;;
+            rfkill block bluetooth
+            ;;
         thaw|resume)
-        rfkill unblock bluetooth
-        ;;
+            rfkill unblock bluetooth
+            rmmod btusb
+            modprobe btusb
+	    ;;
         *)
-        ;;
+	    ;;
     esac
     
     exit
 
+
+This works for one suspend/resume, but with two in a row, bluetooth dies after some use of the mouse, and I haven't found a way to get it back without rebooting the laptop.
 
 # References
 
