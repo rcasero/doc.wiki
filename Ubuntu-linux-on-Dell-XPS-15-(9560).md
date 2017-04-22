@@ -145,7 +145,9 @@ This will recover the dual boot.
 
 **DISCLAIMER: The instructions in this section are particularly dangerous, and can corrupt or destroy your system. If you use these instructions, it's really at your own risk.**
 
-Usually, in VirtualBox you create a virtual disk where you install your guest operating system (e.g. Windows 10 Pro). Everything runs "inside a virtual box". However, here we want to do something different. We want to run the pre-installed *native* Windows 10 Pro on top of Ubuntu.
+Usually, in VirtualBox you create a virtual disk where you install your guest operating system (e.g. Windows 10 Pro). Thus, Windows, all its programs and data are all inside a large file somewhere within your linux install. For example, `~/VirtualBox_VMs/win10pro.vdi`.
+
+However, here we want to do something different. Instead of creating a virtual disk, we want to run the already installed *native* Windows 10 Pro from Ubuntu.
 
 Basically, we are going to install VirtualBox in Ubuntu and follow GreenAsh's [Running a real Windows install in VirtualBox on Linux](http://greenash.net.au/thoughts/2016/02/running-a-real-windows-install-in-virtualbox-on-linux/) instructions, slightly modified and with a couple of extra steps at the end.
 
