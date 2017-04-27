@@ -34,6 +34,30 @@ However, there are a couple of small [outstanding problems](#outstanding-problem
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 
+# Laptop specs
+
+* 15.6-inch (3840 x 2160) 4K 282ppi IPS InfinityEdge LCD glossy
+* 2.8GHz Intel Core i7-7700HQ (3.8GHz boost) 4 cores, 8 threads
+* Windows 10 Home 64-bit
+* Nvidia GeForce GTX 1050 GPU Mobile with 4GB GDDR5 RAM
+* 16GB 2400MHz DDR4 RAM (Up to 32GB)
+* 512GB PCIe SSD Lite-On CX2-8B512-Q11 NV (Up to 1TB SSD)
+* WiFi Qualcomm Atheros 802.11b/g/n/ac single-band 2x2 MIMO
+* Bluetooth 4.1 Atheros Communications, Inc.
+* 1x USB-C 3.1
+* 2x USB 3.0
+* HDMI
+* Kensington security slot
+* SDXC card slot
+* Stereo speakers
+* HD webcam
+* Single mic
+* 3.5mm headset jack
+* UK tiled keyboard
+* Two-button trackpad
+* 97 WHr, 6-cell lithium-ion battery, removable
+* 357mm x 235mm x 17mm
+* 2kg
 
 # Installation steps
 
