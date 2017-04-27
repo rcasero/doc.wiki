@@ -43,7 +43,7 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 * 16GB 2400MHz DDR4 RAM (Up to 32GB)
 * 512GB PCIe SSD Lite-On CX2-8B512-Q11 NV (Up to 1TB SSD)
 * WiFi Qualcomm Atheros 802.11b/g/n/ac single-band 2x2 MIMO
-* Bluetooth 4.1 Atheros Communications, Inc.
+* Bluetooth 4.1 Qualcomm Atheros
 * 1x USB-C 3.1
 * 2x USB 3.0
 * HDMI
