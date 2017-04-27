@@ -352,6 +352,8 @@ At this moment, when I try to drag a file from the Windows guest to the Ubuntu h
 
 ## Bluetooth stops working after suspend/resume
 
+These problems happen with latest [linux-firmware](http://mirrors.kernel.org/ubuntu/pool/main/l/linux-firmware/) package (v1.164).
+
 I'm currently using the [Microsoft Sculpt Comfort Mouse](https://www.microsoft.com/accessories/en-gb/products/mice/sculpt-comfort-mouse/h3s-00001) that connects via bluetooth to the laptop. 
 
 However, suspending/resuming the laptop crashes the bluetooth, and it cannot be brought back to life without rebooting.
