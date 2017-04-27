@@ -1,5 +1,7 @@
 These are my notes to make the dual printer/scanner Epson XP-102 work in Ubuntu 17.04 (zesty). They can probably be applied to other Epson machines.
 
+Good information in the [SANE wiki](https://wiki.archlinux.org/index.php/SANE).
+
 The XP-102 has no network interface, only USB:
 * The printer works out of the box
 * The scanner doesn't
