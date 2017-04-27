@@ -55,7 +55,7 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 * 3.5mm headset jack
 * UK tiled keyboard
 * Two-button trackpad
-* 97 WHr, 6-cell lithium-ion battery, removable
+* 97 WHr, 6-cell lithium-ion battery, removable (design capacity 8509 mAh)
 * 357mm x 235mm x 17mm
 * 2kg
 
