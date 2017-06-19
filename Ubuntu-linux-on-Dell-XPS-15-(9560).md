@@ -4,9 +4,20 @@ These are my notes to get Ubuntu working on a Dell XPS 15 (9560, early 2017).
 
 I originally started with [Ubuntu 16.04 LTS](http://releases.ubuntu.com/16.04/). Then I upgraded to [Ubuntu 16.10](http://releases.ubuntu.com/16.10/), and recently to [Ubuntu 17.04](http://releases.ubuntu.com/17.04/).
 
-At this point, I have Ubuntu running, encrypted home directory, dual boot with Windows 10 Pro, and it works fine. Suspend/resume work fine with the nVidia 381 driver. I can also run the Windows 10 Pro (guest) from Ubuntu (host) as a virtual machine, at full resolution. I.e. I can choose whether I want to boot Windows natively, or as a virtual machine from Ubuntu. I also have a shared folder so that Windows (as virtual machine) can access my linux encrypted home directory. This way, all the data and documents can live on the Ubuntu partition and I don't need to allocate extra space for data in the Windows partition.
+At this point, I have 
+* Ubuntu running
+* encrypted home directory
+* dual boot with Windows 10 Pro (it works fine)
+* Suspend/resume work fine with the nVidia 381 driver
+* I can also run the Windows 10 Pro (guest) from Ubuntu (host) as a virtual machine, at full resolution.
+  * That is, I can choose whether I want to boot Windows natively, or as a virtual machine from Ubuntu. 
+  * I also have a shared folder so that Windows (as virtual machine) can access my linux encrypted home directory. This way, all the data and documents can live on the Ubuntu partition and I don't need to allocate extra space for data in the Windows partition.
 
-However, there are a couple of small [outstanding problems](#outstanding-problems) trying to run Office both natively and on the virtual machine, and drag'n'drop from Windows to Ubuntu. Sometimes, [bluetooth dies after suspend/resume](#bluetooth-stops-working-after-suspendresume) (possible fix below). Also, sometimes [the dual boot disappears and the laptop will boot Windows directly](#windows-update-removes-your-dual-boot) (but see below for easy fix).
+However, there are a couple of small [outstanding problems](#outstanding-problems):
+* trying to run Office both natively and on the virtual machine 
+* drag'n'drop from Windows to Ubuntu
+* Sometimes, [bluetooth dies after suspend/resume](#bluetooth-stops-working-after-suspendresume) (possible fix below)
+* Sometimes [the dual boot disappears and the laptop will boot Windows directly](#windows-update-removes-your-dual-boot) (but see below for easy fix).
 
 
 # Table of Contents
