@@ -6,7 +6,8 @@ I originally started with [Ubuntu 16.04 LTS](http://releases.ubuntu.com/16.04/).
 
 At this point, I have 
 * Ubuntu running
-* encrypted home directory
+* encrypted home directory in Ubuntu
+* encrypted Windows partition
 * dual boot with Windows 10 Pro (it works fine)
 * Suspend/resume work fine with the nVidia 381 driver
 * I can also run the Windows 10 Pro (guest) from Ubuntu (host) as a virtual machine, at full resolution.
@@ -14,7 +15,7 @@ At this point, I have
   * I also have a shared folder so that Windows (as virtual machine) can access my linux encrypted home directory. This way, all the data and documents can live on the Ubuntu partition and I don't need to allocate extra space for data in the Windows partition.
 
 However, there are a couple of small [outstanding problems](#outstanding-problems):
-* trying to run Office both natively and on the virtual machine 
+* trying to run Office alternatively natively and on the virtual machine (you have to commit to either one)
 * drag'n'drop from Windows to Ubuntu
 * Sometimes, [bluetooth dies after suspend/resume](#bluetooth-stops-working-after-suspendresume) (possible fix below)
 * Sometimes [the dual boot disappears and the laptop will boot Windows directly](#windows-update-removes-your-dual-boot) (but see below for easy fix).
@@ -338,6 +339,29 @@ With this settings, the whole screen will display a Windows 10 Pro session, indi
        sudo /sbin/vboxconfig
 
 1. Start the Windows 10 Pro virtual machine. In File Explorer now you have a `linux_$USER` folder assigned to unit `E:\`. This way, Windows can access the Ubuntu partition, so that you can store your data and documents there.
+
+## Encrypting Windows partition
+
+1. Launch Windows from VirtualBox in Ubuntu.
+
+1. Search for "BitLocker" in the Start menu, and click in "Turn on BitLocker". You'll get the error
+
+       This device can’t use a Trusted Platform Module. Your administrator must set the ‘Allow BitLocker without a compatible TPM’ option in the ‘Require additional authentication at startup’ policy for OS volumes.
+
+1. [Enable BitLocker encryption without a TPM chip](http://www.digitalcitizen.life/how-enable-bitlocker-without-tpm-chip-windows-7-windows-8?page=1)
+   1. Go to the search box on the taskbar and type “group ” or “group policy ”. Then, open the “Edit group policy" search result.
+   1. Go to Computer Configuration -> Administrative Templates -> Windows Components -> BitLocker Drive Encryption -> Operating System Drives.
+   1. Open "Require additional authentication at startup".
+   1. Change the value of the policy to "Enabled", and check "Allow BitLocker without a compatible TPM".
+   1. Click OK, and close the policy editor.
+
+1. Go back to BitLocker, and now you should be allowed to "Turn on BitLocker".
+
+1. Click through several dialogues. 
+   1. Check that partition "C:" is going to be encrypted. You don't want to encrypt something else by mistake.
+   1. Create the private key and save it somewhere safe (whether you want to upload it to Microsoft is up to you). If you lose it, you won't be able to recover anything in "C:" if something goes wrong.
+   1. Choose whether you want the fast or complete encryption.
+   1. Click OK. Windows will need to restart to encrypt the partition.
 
 # Outstanding problems
 
