@@ -1,3 +1,13 @@
+## Table of Contents
+
+      * [Summary](#summary)
+      * [Install dependencies (from the shell in linux)](#install-dependencies-from-the-shell-in-linux)
+      * [Keras/Theano configuration](#kerastheano-configuration)
+      * [Checks](#checks)
+      * [Working with DeepCell code](#working-with-deepcell-code)
+
+Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
+
 ## Summary
 
 [DeepCell](https://github.com/CovertLab/DeepCell) is a python toolbox with CNNs (Convolutional Neural Networks) and post-processing methods for semantic segmentation of cellular images. This code corresponds to the paper:
