@@ -1,10 +1,10 @@
 ## Table of Contents
 
-      * [Summary](#summary)
-      * [Install dependencies (from the shell in linux)](#install-dependencies-from-the-shell-in-linux)
-      * [Keras/Theano configuration](#kerastheano-configuration)
-      * [Checks](#checks)
-      * [Working with DeepCell code](#working-with-deepcell-code)
+* [Summary](#summary)
+* [Install dependencies (from the shell in linux)](#install-dependencies-from-the-shell-in-linux)
+* [Keras/Theano configuration](#kerastheano-configuration)
+* [Checks](#checks)
+* [Working with DeepCell code](#working-with-deepcell-code)
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 
