@@ -130,7 +130,7 @@ The official [Getting Started with DeepCell](https://covertlab.github.io/DeepCel
 
        git clone https://github.com/CovertLab/DeepCell.git
 1. Add DeepCell code to the python path.
-   1. In Spyder, Tools -> PYTOHNPATH manager -> Add path -> `/home/rcasero/Software/DeepCell/keras_version`.
+   1. In Spyder, Tools -> PYTHONPATH manager -> Add path -> `/home/rcasero/Software/DeepCell/keras_version`.
    1. Tools -> Update modules names list.
    1. You may have to close and launch Spyder again.
 
