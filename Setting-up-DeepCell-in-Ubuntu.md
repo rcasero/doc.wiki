@@ -1,58 +1,110 @@
+## Summary
 
-**(Work in progress) The fork is not working yet. I'm writing my notes and modifying code little by little.**
+[DeepCell](https://github.com/CovertLab/DeepCell) is a python toolbox with CNNs (Convolutional Neural Networks) and post-processing methods for semantic segmentation of cellular images. This code corresponds to the paper:
+
+Van Valen DA, Kudo T, Lane KM, Macklin DN, Quach NT, DeFelice MM, et al. (2016) "Deep Learning Automates the Quantitative Analysis of Individual Cells in Live-Cell Imaging Experiments", PLoS Comput Biol 12(11): e1005177, doi: [10.1371/journal.pcbi.1005177](https://doi.org/10.1371/journal.pcbi.1005177).
+
+The current implementation (28 Jun 2017, [commit b72ee72](https://github.com/CovertLab/DeepCell/tree/b72ee72e972192ceba43b1997b4543dfeb24b568)) is coded for Keras 1 with Theano as the backend.
+
+Here are some brief instructions on how to install the debian packages, create a conda local environment, and install the necessary python packages to work with DeepCell code in Ubuntu 17.04 (Zesty Zapus). This is an alternative to the official instructions ["DeepCell: Getting Started"](https://covertlab.github.io/DeepCell/starting/).
 
 
-# Table of Contents
+## Install dependencies (from the shell in linux)
 
-   * [Table of Contents](#table-of-contents)
-   * [Motivation](#motivation)
-   * [GPU drivers and python package manager](#gpu-drivers-and-python-package-manager)
-   * [Create conda virtual environments](#create-conda-virtual-environments)
-   * [Checking your GPU set-up](#checking-your-gpu-set-up)
-   * [Preparing virtual environment to run DeepCell (with Keras 1)](#preparing-virtual-environment-to-run-deepcell-with-keras-1)
-   * [Checking your python set-up](#checking-your-python-set-up)
-   * [References](#references)
+    # nVIDIA CUDA drivers and toolkit
+    sudo apt install -y nvidia-cuda-dev nvidia-cuda-toolkit
+    
+    # build tools
+    sudo apt install -y cmake
+    
+    # BLAS library, development version, so that Theano code can be compiled with it
+    sudo apt install -y libblas-dev
 
-Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
+    # Conda package manager
+    if hash conda 2>/dev/null; then
+        tput setaf 1; echo "** Conda already installed"; tput sgr0
+    else
+        tput setaf 1; echo "** Installing conda"; tput sgr0
+        
+        # download installer
+        if [ ! -e Miniconda3-latest-Linux-x86_64.sh ]
+        then
+            wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
+        fi
+        # install conda
+        chmod u+x Miniconda3-latest-Linux-x86_64.sh
+        sudo ./Miniconda3-latest-Linux-x86_64.sh -b -p /opt/miniconda3
+        source ~/.bashrc
+    fi
+    
+    # create conda local environment
+    conda create -y --name DeepCell python=2.7
+    source activate DeepCell
+    
+    # install Keras 1
+    conda install -y keras=1.1.1 theano=0.9.0
+    conda install -y Cython cudnn=5.1 pygpu=0.6.9
+    
+    # install gcc in conda to avoid CUDA compilation problems
+    conda install -y gcc
+    
+    # install other python packages
+    conda install -y matplotlib pillow spyder
+    conda install -y scikit-image scikit-learn h5py
+    conda install -y -c conda-forge tifffile mahotas
+    conda install -y nose pytest
+    
+    # clear Theano cache. Previous runs of Keras may cause CUDA compilation/version compatibility problems
+    theano-cache purge
 
-# Motivation
+## Keras/Theano configuration
 
-[DeepCell](https://simtk.org/projects/deepcell) is python code that implements the Convolutional Neural Network (CNN) architectures from van Valen et al. (2016).
+You can configure Keras in file `~/.keras/keras.json` and Theano in file `~/.theanorc`. I personally find it more reproducible to include the configuration in each python script instead. For example,
 
-I had some trouble getting the original code by David van Valen working on a fresh Ubuntu Xenial 16.04. These are my notes, an alternative to the official instructions ["DeepCell: Getting Started"](https://covertlab.github.io/DeepCell/starting/), to get DeepCell running.
+    import os
+    os.environ['KERAS_BACKEND'] = 'theano'
+    
+    # access to python libraries
+    if 'LIBRARY_PATH' in os.environ:
+        os.environ['LIBRARY_PATH'] = os.environ['CONDA_PREFIX'] + '/lib:' + os.environ['LIBRARY_PATH']
+    else:
+        os.environ['LIBRARY_PATH'] = os.environ['CONDA_PREFIX'] + '/lib'
+    
+    # configure Theano global options
+    os.environ['THEANO_FLAGS'] = 'floatX=float32,device=cuda0'
+    
+    # configure Theano
+    if os.environ['KERAS_BACKEND'] == 'theano':
+        import theano
+        theano.config.enabled = True
+        theano.config.dnn.include_path = os.environ['CONDA_PREFIX'] + '/include'
+        theano.config.dnn.library_path = os.environ['CONDA_PREFIX'] + '/lib'
+        theano.config.blas.ldflags = '-lblas -lgfortran'
+        theano.config.nvcc.fastmath = True
+        theano.config.nvcc.flags = '-D_FORCE_INLINES'
+        theano.config.cxx = os.environ['CONDA_PREFIX'] + '/bin/g++'
+    else :
+        raise Exception('No configuration found when the backend is ' + os.environ['KERAS_BACKEND'])
+    
+    # import and check Keras version
+    import keras
+    import keras.backend as K
+    from keras import __version__ as keras_version
+    from pkg_resources import parse_version
+    if (parse_version(keras_version) >= parse_version('2.0')):
+        raise RuntimeError('DeepCell requires Keras 1 to run')
+    
+    # configure Keras, to avoid using file ~/.keras/keras.json
+    K.set_image_dim_ordering('th') # theano's image format (required by DeepCell)
+    K.set_floatx('float32')
+    K.set_epsilon('1e-07')
 
-DeepCell works with the outdated version 1 of Keras.
 
-# GPU drivers and python package manager
+**Note:** `nvcc.flags = -D_FORCE_INLINES` fixes the error `/usr/include/string.h:652:42: error: ‘memcpy’ was not declared in this scope`.
 
-1. Make sure you are using the nVIDIA drivers, instead of `xserver-xorg-video-nouveau`.
-1. Install NVIDIA CUDA development files
+## Checks
 
-       sudo apt-get install nvidia-cuda-dev nvidia-cuda-toolkit
-1. Install [conda](https://conda.io/docs/intro.html)
-   1. Download the [Miniconda bash installer](https://conda.io/miniconda.html) (e.g. for linux 64-bit, `Miniconda2-latest-Linux-x86_64.sh`).
-   1. Make the script executable and run it as root
-
-          cd ~/Downloads
-          chmod u+x Miniconda2-latest-Linux-x86_64.sh
-          sudo ./Miniconda2-latest-Linux-x86_64.sh
-   1. When it asks for the install destination, select `/opt/miniconda2`, rather than the default `/home/rcasero/miniconda2`.
-   1. "Do you wish the installer to prepend the Miniconda2 install location to PATH in your /home/rcasero/.bashrc ? [yes|no]". Select yes.
-
-# Create `conda` virtual environments
-
-The official [Getting Started with DeepCell](https://covertlab.github.io/DeepCell/starting/) wiki uses `pyenv` to create virtual environments. We are going to use `conda` instead (e.g. it makes it easier to install current versions of Keras with the `pygpu` package dependency).
-
-1. Create a conda environment for DeepCell, making sure it uses python 2.x
-
-       conda create --name DeepCell python=2
-1. Activate the conda environment that you intend to run
-
-       source activate DeepCell
-
-# Checking your GPU set-up
-
-1. Check that you have a working GPU
+Check that you have a working GPU
 
        (DeepCell) $ nvidia-smi
        Mon Jun 19 10:29:03 2017      
@@ -75,56 +127,11 @@ The official [Getting Started with DeepCell](https://covertlab.github.io/DeepCel
        |    0      2283    G   ...el-token=493C1790BE0AE309A3CB57689C7C3E71   146MiB |
        +-----------------------------------------------------------------------------+
 
-# Preparing virtual environment to run DeepCell (with Keras 1)
+Check that theano can be imported in python by running from the bash
 
-1. Install Ubuntu package dependencies if you don't already have them
+       (DeepCell) $ python -c 'import theano; theano.test()'
 
-       sudo apt-get -y update
-       sudo apt-get install -y git curl g++ make build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev
-1. Install python dependencies
-
-       conda install keras=1.1.1 pywavelets=0.5.2 scikit-learn=0.18.1 scikit-image=0.13.0 matplotlib=2.0.2 \
-       ipython=5.3.0 cudnn=5.1 spyder
-       conda install -c conda-forge mahotas=1.4.3 palettable=3.0.0
-1. Configure Keras in one of two ways:
-   * If you want the same Keras configuration in all your environments, create/edit file `~/.keras/keras.json` to have the contents
-
-          {
-              "image_dim_ordering": "th",
-              "epsilon": 1e-07,
-              "floatx": "float32",
-              "backend": "theano"
-          }
-   * If you want to have different configurations in each project, add this code to your project (e.g. at the top of your python script)
-
-          import os
-          import keras
-          os.environ['KERAS_BACKEND'] = 'theano'
-          reload(keras.backend)
-          keras.backend.set_image_dim_ordering('th')
-          keras.backend.set_epsilon(1e-07)
-          keras.backend.set_floatx('float32')
-1. Configure Theano to use the GPU, creating/editing `~/.theanorc` (changing `/home/rcasero` below to your own home path)
-
-       [global]
-       device = cuda0
-       floatX = float32
-       
-       [lib]
-       cnmem=0.5
-       
-       [dnn]
-       enabled = True
-       include_path = /home/rcasero/.conda/pkgs/cudnn-5.1-0/include
-       library_path = /home/rcasero/.conda/pkgs/cudnn-5.1-0/lib
-       
-       [nvcc]
-       flags = -D_FORCE_INLINES
-   **Note 1:** `cnmem=0.5` instructs to use 50% of the GPU's memory.
-
-   **Note 2:** `dnn.enabled = True` enables use of the NVIDIA CUDA Deep Neural Network library (cuDNN).
-
-   **Note 3:** `nvcc.flags = -D_FORCE_INLINES` fixes the error `/usr/include/string.h:652:42: error: ‘memcpy’ was not declared in this scope`.
+## Working with DeepCell code
 
 1. Clone the DeepCell Github repository by running the command
 
@@ -133,13 +140,3 @@ The official [Getting Started with DeepCell](https://covertlab.github.io/DeepCel
    1. In Spyder, Tools -> PYTHONPATH manager -> Add path -> `/home/rcasero/Software/DeepCell/keras_version`.
    1. Tools -> Update modules names list.
    1. You may have to close and launch Spyder again.
-
-# Checking your python set-up
-
-1. Check that theano can be imported in python by running from the bash
-
-       (DeepCell) $ python -c 'import theano; theano.test()'
-
-# References
-
-Van Valen DA, Kudo T, Lane KM, Macklin DN, Quach NT, DeFelice MM, et al. (2016) "Deep Learning Automates the Quantitative Analysis of Individual Cells in Live-Cell Imaging Experiments", PLoS Comput Biol 12(11): e1005177, doi: [10.1371/journal.pcbi.1005177](https://doi.org/10.1371/journal.pcbi.1005177).
