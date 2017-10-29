@@ -1,5 +1,61 @@
 [SimpleElastix](https://simpleelastix.github.io/) is a python project by [Kasper Marstal](https://github.com/kaspermarstal), Erasmus Medical Center, Rotterdam.
 
+[[https://github.com/rcasero/doc/blob/master/figures/simpleelastix.png|alt=SimpleElastix logo]]
+
 It basically extends [SimpleITK](http://www.simpleitk.org/) with an interface to the [Elastix](http://elastix.isi.uu.nl/) image registration toolbox.
 
 ![elastix logo](http://elastix.isi.uu.nl/images/elastixLogo.gif)
+
+Here are some notes on the features, bugs, pros and cons of SimpleElastix (although it provides an interface also for C++, Java, R, Ruby, Lua, Tcl and C#, we are interested in Python in our case).
+
+## Long build time for linux.
+
+SimpleElastix provides [a python wheel with Windows libraries](https://sourceforge.net/projects/simpleelastix/). However, for linux the whole project needs to be built, and this takes ~1 h in a modern computer with 4 cores.
+
+We have found convenient writing a small bash script [build_SimpleElastix.sh](https://github.com/rcasero/pysto/blob/master/build_SimpleElastix.sh) that downloads the most recent code, installs dependencies in Ubuntu, creates a local conda environment and allows separate builds for different python builds, e.g.
+
+```
+./build_SimpleElastix.sh 2.7
+./build_SimpleElastix.sh 3.6
+```
+
+Our build enables OpenMP for speed at run time of elastix, and disables building tests, docs and examples, to speed up the build. It also disables shared libraries to avoid trouble with library linking in local environments.
+
+It is then possible to install those SimpleElastix builds in different local environments running e.g.
+
+```
+source activate my_conda_local_environment
+cd ~/Downloads/SimpleElastix/build_3.6/SimpleITK-build/Wrapping/Python/Packaging
+python setup.py install
+```
+
+## Separate full builds for each python version
+
+I have been unsuccessful at figuring out a way to build the bulk of SimpleElastix once, which is slow, and then quickly generate python bindings for separate python versions.
+
+I opened [SimpleElastix issue #142](https://github.com/SuperElastix/SimpleElastix/issues/142) in case somebody knows how to do it.
+
+## Transformation results cannot be saved because they are `SwigPyObject` objects
+
+Once you have computed a registration, you can extract the transform solution with
+
+```
+affineTransform = affineElastixImageFilter.GetTransformParameterMap()[0]
+
+type(affineTransform)
+SimpleITK.SimpleITK.ParameterMap
+```
+
+This type is a `SwigPyObject`, an interface to a C++ object, that cannot be serialised by `pickle`, which is the main library used to save python objects
+
+```
+import pickle
+    
+with open('/tmp/foo.pickle', 'wb') as f:
+    pickle.dump(affineTransform, f, pickle.HIGHEST_PROTOCOL)
+
+TypeError: can't pickle SwigPyObject objects
+```
+
+## There's a bug that prevents composition of transformations
+
