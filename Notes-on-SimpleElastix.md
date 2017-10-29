@@ -8,6 +8,8 @@ It basically extends [SimpleITK](http://www.simpleitk.org/) with an interface to
 
 Here are some notes on the features, bugs, pros and cons of SimpleElastix (although it provides an interface also for C++, Java, R, Ruby, Lua, Tcl and C#, we are interested in Python in our case).
 
+These notes refer to SimpleElastix [v1.0.1, commit abf921e](https://github.com/SuperElastix/SimpleElastix/tree/abf921e3eb49f62d565a5171a5d52c5885821010). Later versions may have fixed some of the issues.
+
 ## Long build time for linux.
 
 SimpleElastix provides [a python wheel with Windows libraries](https://sourceforge.net/projects/simpleelastix/). However, for linux the whole project needs to be built, and this takes ~1 h in a modern computer with 4 cores.
