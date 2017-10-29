@@ -46,7 +46,7 @@ type(affineTransform)
 SimpleITK.SimpleITK.ParameterMap
 ```
 
-This type is a `SwigPyObject`, an interface to a C++ object, that cannot be serialised by `pickle`, so it cannot be directly save like this
+This type is a `SwigPyObject`, an interface to a C++ object, that cannot be serialised by `pickle`, so it cannot be directly saved like this
 
 ```
 import pickle
@@ -72,3 +72,14 @@ affineTransform = sitk.ReadParameterFile('/tmp/foo.txt')
 
 ## There's a bug that prevents composition of transformations
 
+If you want to compose two transformation in Transformix, the first transformation is simply ignored.
+
+```
+transformixFilter = sitk.TransformixImageFilter()
+transformixFilter.SetTransformParameterMap(rigidTransform)
+transformixFilter.AddTransformParameterMap(affineTransform)
+transformixFilter.SetMovingImage(imhisto_gray)
+transformixFilter.Execute()
+```
+
+This is reported as bugs in issues [#140](https://github.com/SuperElastix/SimpleElastix/issues/140) and [#102](https://github.com/SuperElastix/SimpleElastix/issues/102).
