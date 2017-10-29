@@ -35,7 +35,7 @@ I have been unsuccessful at figuring out a way to build the bulk of SimpleElasti
 
 I opened [SimpleElastix issue #142](https://github.com/SuperElastix/SimpleElastix/issues/142) in case somebody knows how to do it.
 
-## Transformation results cannot be saved because they are `SwigPyObject` objects
+## Saving transformation results
 
 Once you have computed a registration, you can extract the transform solution with
 
@@ -46,7 +46,7 @@ type(affineTransform)
 SimpleITK.SimpleITK.ParameterMap
 ```
 
-This type is a `SwigPyObject`, an interface to a C++ object, that cannot be serialised by `pickle`, which is the main library used to save python objects
+This type is a `SwigPyObject`, an interface to a C++ object, that cannot be serialised by `pickle`, so it cannot be directly save like this
 
 ```
 import pickle
@@ -56,6 +56,19 @@ with open('/tmp/foo.pickle', 'wb') as f:
 
 TypeError: can't pickle SwigPyObject objects
 ```
+
+Instead, you save it as a text parameter file like this
+
+```
+sitk.WriteParameterFile(affineTransform, '/tmp/foo.txt')
+```
+
+You can then reload it like
+
+```
+affineTransform = sitk.ReadParameterFile('/tmp/foo.txt')
+```
+
 
 ## There's a bug that prevents composition of transformations
 
