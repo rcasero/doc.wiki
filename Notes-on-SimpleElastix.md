@@ -1,6 +1,9 @@
 Table of Contents
 =================
 
+   * [Table of Contents](#table-of-contents)
+   * [Introduction](#introduction)
+   * [Issues](#issues)
       * [Long build time for linux](#long-build-time-for-linux)
       * [Separate full builds for each python version](#separate-full-builds-for-each-python-version)
       * [Saving transformation results](#saving-transformation-results)
