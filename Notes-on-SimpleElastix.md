@@ -81,6 +81,19 @@ affineTransform = sitk.ReadParameterFile('/tmp/foo.txt')
 
 ## There's a bug that prevents composition of transformations
 
+Composition of transformations is important, because repeat interpolation causes cumulative errors. 
+
+```
+transform1 -> interpolation -> transform2 -> interpolation -> transform3 -> interpolation
+```
+
+Elastix, using the `InitialTransformationFileName` parameter, allows to concatenate transformations, so that internally it computes
+
+```
+transform1 -> transform2 -> transform3 -> interpolation
+```
+
+
 If you want to compose two transformation in Transformix, the first transformation is simply ignored.
 
 ```
