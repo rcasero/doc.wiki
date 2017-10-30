@@ -92,3 +92,34 @@ This is reported as bugs in issues [#140](https://github.com/SuperElastix/Simple
 * SimpleITK transformations: type e.g. `SimpleITK.SimpleITK.AffineTransform`
 
 These two classes describe transformations in a different way, and should not be mixed.
+
+## No function to read files with registration evolution (metric values, etc)
+
+As far as I can tell, there's no function to read the `IterationInfo.0.R0.txt`, `IterationInfo.0.R1.txt`, etc. files produced by Elastix with the evolution of the registration, e.g.
+
+```
+1:ItNr  2:Metric        3a:Time 3b:StepSize     4:||Gradient||  Time[ms]
+0       -0.350389       0.000000        0.015852        0.312353        42.0
+1       -0.341285       0.000000        0.015852        0.209653        19.0
+2       -0.337619       0.000000        0.015852        0.401096        2.8
+3       -0.342027       0.000000        0.015852        0.293177        16.8
+4       -0.330139       0.000000        0.015852        0.314619        7.9
+5       -0.338001       0.000000        0.015852        0.786158        7.9
+6       -0.335377       0.000000        0.015852        0.225376        6.8
+...
+```
+
+Writing a python function to read them is not difficult, though. For example, in this small function we read the file, skip the first line (headers), and then return only the metric column
+
+```
+def readIterationInfo(iterationInfoFile):
+    with open(iterationInfoFile, 'r') as csvfile:
+        dialect = csv.Sniffer().sniff(csvfile.read(1024), delimiters='\t')
+        fileReader = csv.reader(csvfile, dialect)
+        metric = []
+        csvfile.readline() # skip the header line
+        for row in fileReader:
+            metric.append(float(row[1]))
+    csvfile.close()
+    return metric
+```
