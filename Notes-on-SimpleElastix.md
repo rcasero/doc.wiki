@@ -4,7 +4,7 @@
 
 It basically extends [SimpleITK](http://www.simpleitk.org/) with an interface to the [Elastix](http://elastix.isi.uu.nl/) image registration toolbox.
 
-![elastix logo](http://elastix.isi.uu.nl/images/elastixLogo.gif)
+[[https://github.com/rcasero/doc/blob/master/figures/elastix-logo.gif|alt=Elastix logo]]
 
 Here are some notes on the features, bugs, pros and cons of SimpleElastix (although it provides an interface also for C++, Java, R, Ruby, Lua, Tcl and C#, we are interested in Python in our case).
 
