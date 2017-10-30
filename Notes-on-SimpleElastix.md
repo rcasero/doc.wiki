@@ -239,6 +239,18 @@ for I = 1:nchannel
 end
 ```
 
+## TODO: Masks not working?
+
+I ran a test where I get a good affine registration. Then I add a mask 
+
+```
+affineElastixImageFilter.SetMovingMask(mask)
+```
+
+`mask` is an Image with pixel type uint8, values {0,1} or {0,255} (I've tried both cases). The registration then seems to produce almost the identity, instead of a similar result.
+
+But I haven't tested this in enough depth to know whether this is a problem with SimpleElastix.
+
 ## Alternatives
 
 [PyElastix](https://github.com/almarklein/pyelastix) is a thin Python wrapper around the Elastix binaries by [Almar Klein](https://github.com/almarklein).
