@@ -85,3 +85,10 @@ transformixFilter.Execute()
 ```
 
 This is reported as bugs in issues [#140](https://github.com/SuperElastix/SimpleElastix/issues/140) and [#102](https://github.com/SuperElastix/SimpleElastix/issues/102).
+
+## SimpleElastix and SimpleITK transformations are incompatible
+
+* SimpleElastix transformations: type `SimpleITK.SimpleITK.ParameterMap`
+* SimpleITK transformations: type e.g. `SimpleITK.SimpleITK.AffineTransform`
+
+These two classes describe transformations in a different way, and should not be mixed.
