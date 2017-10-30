@@ -86,6 +86,8 @@ transformixFilter.Execute()
 
 This is reported as bugs in issues [#140](https://github.com/SuperElastix/SimpleElastix/issues/140) and [#102](https://github.com/SuperElastix/SimpleElastix/issues/102).
 
+It is possible though to create a registration object with several levels of transformations (e.g. rigid, affine, B-spline).
+
 ## SimpleElastix and SimpleITK transformations are incompatible
 
 * SimpleElastix transformations: type `SimpleITK.SimpleITK.ParameterMap`
@@ -123,3 +125,22 @@ def readIterationInfo(iterationInfoFile):
     csvfile.close()
     return metric
 ```
+
+## Alternatives
+
+[PyElastix](https://github.com/almarklein/pyelastix) is a thin Python wrapper around the Elastix binaries by [Almar Klein](https://github.com/almarklein).
+
+This means that the processing is left to the [Elastix/Transformix binaries provided by project Elastix](http://elastix.isi.uu.nl/download_links.php), already compiled for Linux, Windows and MacOS X. PyElastix provides a Python interface that hides the writing and reading of parameter and results files and images.
+
+* The PyElastix approach doesn't require building, and it's arguably easier to upgrade (just download the new binaries for PyElastix vs. make a full rebuild with SimpleElastix).
+* However, PyElastix is not a full interface. For example, it's not possible to 
+    * pass a fixed or moving mask to the registration algorithm
+    * compose transformations
+    * use colour images
+    * work with images in real world coordinates (e.g. Images having spacing, offset and direction values)
+* Shortcomings in PyElastix would be relatively easy to overcome adding some code to the project.
+
+This thin interface approach is the same we followed for our Matlab interface to Elastix, [ElastixToolbox](https://github.com/vigente/gerardus/tree/master/matlab/ElastixToolbox), although ElastixToolbox does not suffer from the limitations above (we used it successfully to reconstruct a mouse heart in Casero _et al._,
+ ["Transformation diffusion reconstruction of three-dimensional histology volumes from two-dimensional image stacks"](http://www.sciencedirect.com/science/article/pii/S1361841517300397), MIA, 2017.)
+
+On the other hand, ElastixToolbox requires buying Matlab, which can be expensive.
