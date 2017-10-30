@@ -10,7 +10,14 @@ Here are some notes on the features, bugs, pros and cons of SimpleElastix (altho
 
 These notes refer to SimpleElastix [v1.0.1, commit abf921e](https://github.com/SuperElastix/SimpleElastix/tree/abf921e3eb49f62d565a5171a5d52c5885821010). Later versions may have fixed some of the issues.
 
-## Long build time for linux.
+My interest in SimpleElastix comes from having actually developed a light Matlab interface for elastix myself, the [ElastixToolbox](https://github.com/vigente/gerardus/tree/master/matlab/ElastixToolbox), that we used to reconstruct a mouse heart from a histology stack in Casero _et al._,
+ ["Transformation diffusion reconstruction of three-dimensional histology volumes from two-dimensional image stacks"](http://www.sciencedirect.com/science/article/pii/S1361841517300397), MIA, 2017. 
+
+Now I'm interested in moving away from Matlab to Python, in part because it forces other users to also buy a Matlab licence, and in part because I'm working more with Machine Learning algorithms, and the field seems to be moving that way too.
+
+That said, however, ElastixToolbox is quite complete (it works with multi-channel images, composition of transformations, etc), so I'm writing this document to point out what I find missing in SimpleElastix, with the idea that myself or somebody else can perhaps use it as a starting point to create a fully functional Python interface for Elastix.
+
+## Long build time for linux
 
 SimpleElastix provides [a python wheel with Windows libraries](https://sourceforge.net/projects/simpleelastix/). However, for linux the whole project needs to be built, and this takes ~1 h in a modern computer with 4 cores.
 
@@ -211,7 +218,4 @@ This means that the processing is left to the [Elastix/Transformix binaries prov
     * work with images in real world coordinates (e.g. Images having spacing, offset and direction values)
 * Shortcomings in PyElastix would be relatively easy to overcome adding some code to the project.
 
-This thin interface approach is the same we followed for our Matlab interface to Elastix, [ElastixToolbox](https://github.com/vigente/gerardus/tree/master/matlab/ElastixToolbox), although ElastixToolbox does not suffer from the limitations above (we used it successfully to reconstruct a mouse heart in Casero _et al._,
- ["Transformation diffusion reconstruction of three-dimensional histology volumes from two-dimensional image stacks"](http://www.sciencedirect.com/science/article/pii/S1361841517300397), MIA, 2017.)
-
-On the other hand, ElastixToolbox requires buying Matlab, which can be expensive.
+This thin interface approach is the same we followed in the [ElastixToolbox] (https://github.com/vigente/gerardus/tree/master/matlab/ElastixToolbox) for Matlab. On the other hand, ElastixToolbox requires buying Matlab, which can be expensive.
