@@ -125,6 +125,77 @@ def readIterationInfo(iterationInfoFile):
     csvfile.close()
     return metric
 ```
+## Colour (multi-channel) images not supported
+
+A colour image has multiple channels (the pixel is a Vector type in ITK). Elastix/Transformix only take greyscale images as inputs.
+
+It is actually possible to register multi-channel images with Elastix following two steps:
+* selecting `
+(Registration "MultiMetricMultiResolutionRegistration")` in the registration parameters file
+* passing each channel as a separate greyscale image to the elastix binary, e.g.
+
+      elastix -f0 channelR.tif -f1 channelG.tif -f2 channelB.tif [...]
+
+SimpleElastix does not support multi-channel images. It tries to apply to the input image an `sitk.Cast` to operate with 32-bit floats, but the cast only works with scalar (1 channel) pixels.
+
+```
+sitk.Cast(im, sitk.sitkFloat32)
+RuntimeError: Exception thrown in SimpleITK TransformixImageFilter_Execute: .../SimpleElastix/Code/BasicFilters/src/sitkCastImageFilter.cxx:94:
+sitk::ERROR: Filter does not support casting from casting vector of 32-bit float to 32-bit float
+```
+when for multi-channel images, the cast should be
+
+```
+sitk.Cast(im, sitk.sitkVectorFloat32)
+```
+
+Apart from that, SimpleElastix would need to be internally updated so that when it detects a multi-channel image, it selects the appropriate registration option, and splits/merges the channels as required.
+
+We implemented this in the Matlab ElastixToolbox interface for [elastix](https://github.com/vigente/gerardus/blob/ed0f362f80b80d7d587d4dc14ae112c70ecf7d64/matlab/ElastixToolbox/elastix.m#L243)
+
+```
+% create text string with the command to run elastix
+comm = 'elastix ';
+for I = 1:size(fixedfile, 1)
+    comm = [...
+        comm ...
+        ' -f' num2str(I-1) ' "' fixedfile(I, :) '"' ...
+        ' -m' num2str(I-1) ' "' movingfile(I, :) '"' ...
+        ];
+end
+```
+
+and similarly in [transformix](https://github.com/vigente/gerardus/blob/ed0f362f80b80d7d587d4dc14ae112c70ecf7d64/matlab/ElastixToolbox/transformix.m#L181), we transform each channel separatedly
+
+```
+for I = 1:nchannel
+    
+    % extract channel from full image
+    scich.data = scimat.data(:, :, :, :, I);
+    
+    % smart estimation of background colour for newly added pixels
+    if (opts.AutoDefaultPixelValue)
+        
+        % we assume as background the typical intensity voxel for this
+        % channel
+        t.DefaultPixelValue = median(scich.data(:));
+        
+    end
+    
+    % save channel to temp file
+    scimat_save(tmpfilename, scich);
+    
+    % apply transform to channel
+    sciaux = warp_image(t, tmpfilename, ext, opts);
+    
+    % aggregate channel
+    if (I == 1)
+        sciout = sciaux;
+    else
+        sciout.data(:, :, :, :, I) = sciaux.data;
+    end
+end
+```
 
 ## Alternatives
 
