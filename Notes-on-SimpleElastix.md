@@ -1,3 +1,20 @@
+Table of Contents
+=================
+
+      * [Long build time for linux](#long-build-time-for-linux)
+      * [Separate full builds for each python version](#separate-full-builds-for-each-python-version)
+      * [Saving transformation results](#saving-transformation-results)
+      * [There's a bug that prevents composition of transformations](#theres-a-bug-that-prevents-composition-of-transformations)
+      * [SimpleElastix and SimpleITK transformations are incompatible](#simpleelastix-and-simpleitk-transformations-are-incompatible)
+      * [No function to read files with registration evolution (metric values, etc)](#no-function-to-read-files-with-registration-evolution-metric-values-etc)
+      * [Colour (multi-channel) images not supported](#colour-multi-channel-images-not-supported)
+      * [Alternatives](#alternatives)
+
+Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
+
+
+# Introduction
+
 [SimpleElastix](https://simpleelastix.github.io/) is a python project by [Kasper Marstal](https://github.com/kaspermarstal), Erasmus Medical Center, Rotterdam.
 
 [[https://github.com/rcasero/doc/blob/master/figures/simpleelastix.png|alt=SimpleElastix logo]]
@@ -16,6 +33,8 @@ My interest in SimpleElastix comes from having actually developed a light Matlab
 Now I'm interested in moving away from Matlab to Python, in part because it forces other users to also buy a Matlab licence, and in part because I'm working more with Machine Learning algorithms, and the field seems to be moving that way too.
 
 That said, however, ElastixToolbox is quite complete (it works with multi-channel images, composition of transformations, etc), so I'm writing this document to point out what I find missing in SimpleElastix, with the idea that myself or somebody else can perhaps use it as a starting point to create a fully functional Python interface for Elastix.
+
+# Issues
 
 ## Long build time for linux
 
