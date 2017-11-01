@@ -277,7 +277,7 @@ affineElastixImageFilter.SetMovingMask(mask)
 
 But I haven't tested this in enough depth to know whether this is a problem with SimpleElastix.
 
-## Alternatives
+# Alternatives
 
 [PyElastix](https://github.com/almarklein/pyelastix) is a thin Python wrapper around the Elastix binaries by [Almar Klein](https://github.com/almarklein).
 
