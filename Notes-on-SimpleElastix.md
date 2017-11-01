@@ -31,7 +31,7 @@ Here are some notes on the features, bugs, pros and cons of SimpleElastix regard
 
 These notes refer to SimpleElastix [v1.0.1, commit abf921e](https://github.com/SuperElastix/SimpleElastix/tree/abf921e3eb49f62d565a5171a5d52c5885821010). Later versions may have fixed some of the issues.
 
-My interest in SimpleElastix comes from having actually developed a light Matlab interface for elastix myself, the [ElastixToolbox](https://github.com/vigente/gerardus/tree/master/matlab/ElastixToolbox), that we used to reconstruct a mouse heart from a histology stack in Casero _et al._,
+My interest in SimpleElastix comes from similarly having developed a light Matlab interface for elastix myself, the [ElastixToolbox](https://github.com/vigente/gerardus/tree/master/matlab/ElastixToolbox), that we used to reconstruct a mouse heart from a histology stack in Casero _et al._,
  ["Transformation diffusion reconstruction of three-dimensional histology volumes from two-dimensional image stacks"](http://www.sciencedirect.com/science/article/pii/S1361841517300397), MIA, 2017. 
 
 Now I'm interested in moving away from Matlab to Python, in part because it forces other users to also buy a Matlab licence, and in part because I'm working more with Machine Learning algorithms, and the field seems to be moving that way too.
