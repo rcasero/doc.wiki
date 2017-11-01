@@ -1,7 +1,6 @@
 Table of Contents
 =================
 
-   * [Table of Contents](#table-of-contents)
    * [Introduction](#introduction)
    * [Issues](#issues)
       * [Long build time for linux](#long-build-time-for-linux)
