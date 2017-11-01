@@ -46,7 +46,7 @@ SimpleElastix provides [a python wheel with Windows libraries](https://sourcefor
 
 We have found convenient writing a small bash script [build_SimpleElastix.sh](https://github.com/rcasero/pysto/blob/master/build_SimpleElastix.sh) that downloads the most recent code, installs dependencies in Ubuntu, creates a local conda environment and allows separate builds for different python builds, e.g.
 
-```
+```bash
 ./build_SimpleElastix.sh 2.7
 ./build_SimpleElastix.sh 3.6
 ```
@@ -55,7 +55,7 @@ Our build enables OpenMP for speed at run time of elastix, and disables building
 
 It is then possible to install those SimpleElastix builds in different local environments running e.g.
 
-```
+```bash
 source activate my_conda_local_environment
 cd ~/Downloads/SimpleElastix/build_3.6/SimpleITK-build/Wrapping/Python/Packaging
 python setup.py install
@@ -71,7 +71,7 @@ I opened [SimpleElastix issue #142](https://github.com/SuperElastix/SimpleElasti
 
 Once you have computed a registration, you can extract the transform solution with
 
-```
+```python
 affineTransform = affineElastixImageFilter.GetTransformParameterMap()[0]
 
 type(affineTransform)
@@ -80,7 +80,7 @@ SimpleITK.SimpleITK.ParameterMap
 
 This type is a `SwigPyObject`, an interface to a C++ object, that cannot be serialised by `pickle`, so it cannot be directly saved like this
 
-```
+```python
 import pickle
     
 with open('/tmp/foo.pickle', 'wb') as f:
@@ -91,13 +91,13 @@ TypeError: can't pickle SwigPyObject objects
 
 Instead, you save it as a text parameter file like this
 
-```
+```python
 sitk.WriteParameterFile(affineTransform, '/tmp/foo.txt')
 ```
 
 You can then reload it like
 
-```
+```python
 affineTransform = sitk.ReadParameterFile('/tmp/foo.txt')
 ```
 
@@ -119,7 +119,7 @@ transform1 -> transform2 -> transform3 -> interpolation
 
 If you want to compose two transformation in Transformix, the first transformation is simply ignored.
 
-```
+```python
 transformixFilter = sitk.TransformixImageFilter()
 transformixFilter.SetTransformParameterMap(rigidTransform)
 transformixFilter.AddTransformParameterMap(affineTransform)
@@ -156,7 +156,7 @@ As far as I can tell, there's no function to read the `IterationInfo.0.R0.txt`, 
 
 Writing a python function to read them is not difficult, though. For example, in this small function we read the file, skip the first line (headers), and then return only the metric column
 
-```
+```python
 def readIterationInfo(iterationInfoFile):
     with open(iterationInfoFile, 'r') as csvfile:
         dialect = csv.Sniffer().sniff(csvfile.read(1024), delimiters='\t')
@@ -181,14 +181,14 @@ It is actually possible to register multi-channel images with Elastix following 
 
 SimpleElastix does not support multi-channel images. It tries to apply to the input image an `sitk.Cast` to operate with 32-bit floats, but the cast only works with scalar (1 channel) pixels.
 
-```
+```python
 sitk.Cast(im, sitk.sitkFloat32)
 RuntimeError: Exception thrown in SimpleITK TransformixImageFilter_Execute: .../SimpleElastix/Code/BasicFilters/src/sitkCastImageFilter.cxx:94:
 sitk::ERROR: Filter does not support casting from casting vector of 32-bit float to 32-bit float
 ```
 when for multi-channel images, the cast should be
 
-```
+```python
 sitk.Cast(im, sitk.sitkVectorFloat32)
 ```
 
@@ -196,7 +196,7 @@ Apart from that, SimpleElastix would need to be internally updated so that when 
 
 We implemented this in the Matlab ElastixToolbox interface for [elastix](https://github.com/vigente/gerardus/blob/ed0f362f80b80d7d587d4dc14ae112c70ecf7d64/matlab/ElastixToolbox/elastix.m#L243)
 
-```
+```matlab
 % create text string with the command to run elastix
 comm = 'elastix ';
 for I = 1:size(fixedfile, 1)
@@ -210,7 +210,7 @@ end
 
 and similarly in [transformix](https://github.com/vigente/gerardus/blob/ed0f362f80b80d7d587d4dc14ae112c70ecf7d64/matlab/ElastixToolbox/transformix.m#L181), we transform each channel separatedly
 
-```
+```matlab
 for I = 1:nchannel
     
     % extract channel from full image
@@ -240,9 +240,9 @@ for I = 1:nchannel
 end
 ```
 
-In the meantime, a high-level solution is to split colour images, process each channel separately, combine them again, and cast back to the input pixel type (as images are internally cast to float in transformix)
+In the meantime, a high-level solution in Python is to split colour images, process each channel separately, combine them again, and cast back to the input pixel type (as images are internally cast to float in transformix)
 
-```
+```python
 def transformixColor(transform, im):
     transformixFilter = sitk.TransformixImageFilter()
     transformixFilter.SetTransformParameterMap(transform)
@@ -270,7 +270,7 @@ def transformixColor(transform, im):
 
 I ran a test where I get a good affine registration. Then I add a mask 
 
-```
+```python
 affineElastixImageFilter.SetMovingMask(mask)
 ```
 
