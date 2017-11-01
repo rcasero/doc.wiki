@@ -239,6 +239,32 @@ for I = 1:nchannel
 end
 ```
 
+In the meantime, a high-level solution is to split colour images, process each channel separately, combine them again, and cast back to the input pixel type (as images are internally cast to float in transformix)
+
+```
+def transformixColor(transform, im):
+    transformixFilter = sitk.TransformixImageFilter()
+    transformixFilter.SetTransformParameterMap(transform)
+
+    # grayscale image
+    if (im.GetNumberOfComponentsPerPixel()==1):
+        transformixFilter.SetMovingImage(im)
+        transformixFilter.Execute()
+        imout = sitk.Cast(transformixFilter.GetResultImage(), im.GetPixelIDValue())
+        return imout
+    
+    # colour image
+    imout = []
+    for chan in range(im.GetNumberOfComponentsPerPixel()):
+        transformixFilter.SetMovingImage(sitk.VectorIndexSelectionCast(im, chan))
+        transformixFilter.Execute()
+        imout.append(transformixFilter.GetResultImage())
+    
+    imout = sitk.Compose(imout)
+    imout = sitk.Cast(imout, im.GetPixelIDValue())
+    return imout
+```
+
 ## TODO: Masks not working?
 
 I ran a test where I get a good affine registration. Then I add a mask 
