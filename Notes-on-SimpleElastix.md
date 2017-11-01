@@ -26,7 +26,7 @@ It basically extends [SimpleITK](http://www.simpleitk.org/) with an interface to
 
 [[https://github.com/rcasero/doc/blob/master/figures/elastix-logo.gif|alt=Elastix logo]]
 
-Here are some notes on the features, bugs, pros and cons of SimpleElastix regarding Python, as that's what we are interested in in our case. SimpleElastix also provides an interface for C++, Java, R, Ruby, Lua, Tcl and C#).
+Here are some notes on the features, bugs, pros and cons of SimpleElastix regarding Python, as that's what we are interested in in our case. SimpleElastix also provides an interface for C++, Java, R, Ruby, Lua, Tcl and C#.
 
 These notes refer to SimpleElastix [v1.0.1, commit abf921e](https://github.com/SuperElastix/SimpleElastix/tree/abf921e3eb49f62d565a5171a5d52c5885821010). Later versions may have fixed some of the issues.
 
