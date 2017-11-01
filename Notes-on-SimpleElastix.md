@@ -11,7 +11,8 @@ Table of Contents
       * [SimpleElastix and SimpleITK transformations are incompatible](#simpleelastix-and-simpleitk-transformations-are-incompatible)
       * [No function to read files with registration evolution (metric values, etc)](#no-function-to-read-files-with-registration-evolution-metric-values-etc)
       * [Colour (multi-channel) images not supported](#colour-multi-channel-images-not-supported)
-      * [Alternatives](#alternatives)
+      * [TODO: Masks not working?](#todo-masks-not-working)
+   * [Alternatives](#alternatives)
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 
