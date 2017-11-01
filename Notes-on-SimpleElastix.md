@@ -65,7 +65,7 @@ python setup.py install
 
 I have been unsuccessful at figuring out a way to build the bulk of SimpleElastix once, which is slow, and then quickly generate python bindings for separate python versions.
 
-I opened [SimpleElastix issue #142](https://github.com/SuperElastix/SimpleElastix/issues/142) in case somebody knows how to do it.
+I opened [SimpleElastix issue #142](https://github.com/SuperElastix/SimpleElastix/issues/142) in case somebody knows how to do it. Kasper also seems to be having trouble with it, as he points out (and links to) "This section in the SimpleITKPythonPackage README file suggests that this should not be the case".
 
 ## Saving transformation results
 
