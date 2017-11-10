@@ -153,20 +153,29 @@ As far as I can tell, there's no function to read the `IterationInfo.0.R0.txt`, 
 ...
 ```
 
-Writing a python function to read them is not difficult, though. For example, in this small function we read the file, skip the first line (headers), and then return only the metric column
+Writing a python function to read them is not difficult, though. For example, in this small function we read the file, read the header to figure out which column contains the metric (it changes depending on the Optimizer used), and then read the numbers in that column
 
 ```python
 def readIterationInfo(iterationInfoFile):
     with open(iterationInfoFile, 'r') as csvfile:
         dialect = csv.Sniffer().sniff(csvfile.read(1024), delimiters='\t')
+        csvfile.seek(0)
         fileReader = csv.reader(csvfile, dialect)
         metric = []
-        csvfile.readline() # skip the header line
+        #header = fileReader.next() 
         for row in fileReader:
-            metric.append(float(row[1]))
+            if (fileReader.line_num == 1):
+                # find which column contains the metric
+                for i, val in enumerate(row):
+                    if 'Metric' in val:
+                        idxMetric = i
+                        break
+            else:
+                metric.append(float(row[idxMetric]))
     csvfile.close()
     return metric
 ```
+
 ## Colour (multi-channel) images not supported
 
 A colour image has multiple channels (the pixel is a Vector type in ITK). Elastix/Transformix only take greyscale images as inputs.
