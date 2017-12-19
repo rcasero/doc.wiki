@@ -1,6 +1,6 @@
 **[This is a document in progress, it's not finished.]**
 
-These notes describe replacing the SSD on my [Dell XPS 15 with Linux and Windows](https://github.com/rcasero/doc/wiki/Ubuntu-linux-on-Dell-XPS-15-(9560)) by a bigger one, but they could apply to other systems with a Windows/Linux dual boot.
+These notes describe replacing the solid-state drive (SSD) on my [Dell XPS 15 with Linux and Windows](https://github.com/rcasero/doc/wiki/Ubuntu-linux-on-Dell-XPS-15-(9560)) by a bigger one, but they could apply to other systems with a Windows/Linux dual boot, whether with a hard drive (HD) or SSD.
 
 **Use at your own risk!**
 
@@ -14,10 +14,29 @@ There are two main steps:
 1. Clone the old SSD to the new SSD
 1. Expand the Windows and Linux partitions without breaking the boot system
 
-# Warranty considerations
+# Dell warranty considerations
 
 (This is only of interest for people who own a Dell XPS, the rest can skip this section).
 
 I cannot give legal advice, so check with Dell for your particular machine. I had heard that opening the laptop would break some internal seals, and then the warranty would be void. But I asked Dell specifically about that, and a representative told me that replacing the SSD would not void the laptop's warranty. Only the new SSD would not be covered by Dell's warranty. 
 
 However, I got the laptop via the University, and work in Government research now, so maybe we have some special arrangement. I don't know. 
+
+# Clone the old SSD to the new SSD
+
+1. [Create an Ubuntu install USB stick or DVD](https://tutorials.ubuntu.com/tutorial/try-ubuntu-before-you-install#0).
+1. Boot the laptop with it (in the initial Dell boot screen, press F12 to go to the boot menu, where you can select booting from the USB stick or DVD).
+1. Plug in an external drive that is at least as big as your SSD.
+1. Connect the laptop to the internet, using Wifi or an ethernet cable.
+1. In Ubuntu, launch "Software & Updates". Enable "Ubuntu Software" -> "Community-maintained free and open-source software (universe)". Update the list of packages and close "Software & Updates".
+1. From the command line,
+
+       sudo apt install pv
+1. Make a copy of your old SSD to an external drive with `pv`. For example, in the Dell XPS 15, Ubuntu names the drive `/dev/nvme0n1`. If the external drive is mounted as e.g. `/dev/sdb`, then run (note that if instead you run `pv` directly, you'll get a `bash: /dev/nvme0n1: Permission denied` error)
+
+       sudo bash -c 'pv </dev/nvme0n1  >/dev/sdb`
+1. Power down the laptop.
+1. Open the laptop from the back (you need a special screwdriver for the small screws).
+1. Replace the old SSD by the new one.
+1. Boot again with the USB stick or DVD as before.
+1. Clone from the external drive to the 
