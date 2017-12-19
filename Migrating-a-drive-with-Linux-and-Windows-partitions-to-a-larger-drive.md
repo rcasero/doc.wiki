@@ -35,6 +35,7 @@ However, I got the laptop via the University, and work in Government research no
 1. Make a copy of your old SSD to an external drive with `pv`. For example, in the Dell XPS 15, Ubuntu names the drive `/dev/nvme0n1`. If the external drive is mounted as e.g. `/dev/sdb`, then run (note that if instead you run `pv` directly, you'll get a `bash: /dev/nvme0n1: Permission denied` error)
 
        sudo bash -c 'pv </dev/nvme0n1  >/dev/sdb`
+   This will give you a progress bar and ETA when it finishes. For me, cloning a 512 GB SSD to an external drive with USB-C gave an ETA of 1 h.
 1. Power down the laptop.
 1. Open the laptop from the back (you need a special screwdriver for the small screws).
 1. Replace the old SSD by the new one.
