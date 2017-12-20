@@ -1,4 +1,4 @@
-**[This is a document in progress, it's not finished.]**
+**[This is a document in progress, it's not finished. If you start following the steps before I have figured out how everything works, you are just going to break your system.]**
 
 These notes describe replacing the solid-state drive (SSD) on my [Dell XPS 15 with Linux and Windows](https://github.com/rcasero/doc/wiki/Ubuntu-linux-on-Dell-XPS-15-(9560)) by a bigger one, but they could apply to other systems with a Windows/Linux dual boot, whether with a hard drive (HD) or SSD.
 
@@ -25,7 +25,7 @@ However, I got the laptop via the University, and work in Government research no
 # Clone the old SSD to the new SSD
 
 1. [Create an Ubuntu install USB stick or DVD](https://tutorials.ubuntu.com/tutorial/try-ubuntu-before-you-install#0). 
-   * I would definitely avoid 17.10, which has been released with serious bugs (e.g. [BIOS corruption in Lenovo laptops](https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1734147)). Ubuntu 17.04 is more stable, but `gparted` doesn't e.g. finish resizing or partition repair operations. To me, for repartitioning, what works is Ubuntu 16.10.
+   * I would definitely avoid 17.10, which has been released with serious bugs (e.g. [BIOS corruption in Lenovo laptops](https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1734147), but also random broken programs in my experience). Ubuntu 17.04 is more stable, but `gparted` doesn't e.g. finish resizing or partition repair operations. To me, for repartitioning, what works is Ubuntu 16.10.
 1. Boot the laptop with it (in the initial Dell boot screen, press F12 to go to the boot menu, where you can select booting from the USB stick or DVD).
 1. Plug in an external drive that is at least as big as your SSD.
 1. Connect the laptop to the internet, using Wifi or an ethernet cable.
@@ -35,7 +35,7 @@ However, I got the laptop via the University, and work in Government research no
        sudo apt install pv
 1. Make a copy of your old SSD to an external drive with `pv`. For example, in the Dell XPS 15, Ubuntu names the drive `/dev/nvme0n1`. If the external drive is mounted as e.g. `/dev/sdb`, then run
 
-       sudo bash -c 'pv </dev/nvme0n1  >/dev/sdb`
+       sudo bash -c 'pv </dev/nvme0n1  >/dev/sdb'
    This will give you a progress bar and ETA when it finishes. For me, cloning a 512 GB SSD to an external drive with USB-C gave an ETA of 1 h. Note that if instead you run `pv` directly, you'll get a `bash: /dev/nvme0n1: Permission denied` error.
 1. Power down the laptop.
 1. Open the laptop from the back
@@ -43,4 +43,17 @@ However, I got the laptop via the University, and work in Government research no
    * You need a small Phillips screwdriver to remove the two larger screws hidden under the small lid that covers the service tag
 1. Replace the old SSD by the new one, and screw the base cover back on.
 1. Boot again with the USB stick or DVD as before.
-1. Clone from the external drive to the 
+1. Clone from the external drive to the new SSD
+
+       sudo bash -c 'pv </dev/sd  >/dev/nvme0n1'
+   This took 2 h for me.
+
+# Resize partitions
+
+1. Boot the laptop with the Ubuntu USB stick or DVD.
+1. Launch `gparted` with
+
+       sudo gparted
+1. Move and resize partitions around so that they absorb the newly available unallocated space. 
+   * For example, let the partition order be: `Windows C:`, `Linux`, `New unallocated space`. Select the linux partition and move it e.g. 100 GB to the right. This will leave an extra 100 GB for Windows. Enlarge the linux partition to the right to take over the unallocated space. Then enlarge the Windows partition to take over the 100 GB of unallocated space. Finally, apply the changes.
+   * At this point, your boot system has broken, because the linux partition's starting point is no longer where the MBR/UEFI thinks it is.
