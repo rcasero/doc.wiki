@@ -24,7 +24,8 @@ However, I got the laptop via the University, and work in Government research no
 
 # Clone the old SSD to the new SSD
 
-1. [Create an Ubuntu install USB stick or DVD](https://tutorials.ubuntu.com/tutorial/try-ubuntu-before-you-install#0).
+1. [Create an Ubuntu install USB stick or DVD](https://tutorials.ubuntu.com/tutorial/try-ubuntu-before-you-install#0). 
+   * I would definitely avoid 17.10, which has been released with serious bugs (e.g. [BIOS corruption in Lenovo laptops](https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1734147)). Ubuntu 17.04 is more stable, but `gparted` doesn't e.g. finish resizing or partition repair operations. To me, for repartitioning, what works is Ubuntu 16.10.
 1. Boot the laptop with it (in the initial Dell boot screen, press F12 to go to the boot menu, where you can select booting from the USB stick or DVD).
 1. Plug in an external drive that is at least as big as your SSD.
 1. Connect the laptop to the internet, using Wifi or an ethernet cable.
@@ -37,7 +38,9 @@ However, I got the laptop via the University, and work in Government research no
        sudo bash -c 'pv </dev/nvme0n1  >/dev/sdb`
    This will give you a progress bar and ETA when it finishes. For me, cloning a 512 GB SSD to an external drive with USB-C gave an ETA of 1 h. Note that if instead you run `pv` directly, you'll get a `bash: /dev/nvme0n1: Permission denied` error.
 1. Power down the laptop.
-1. Open the laptop from the back (you need a special screwdriver for the small screws).
-1. Replace the old SSD by the new one.
+1. Open the laptop from the back
+   * You need a T5 Torx driver to remove the 10 small screws around the edges of the laptop's base.
+   * You need a small Phillips screwdriver to remove the two larger screws hidden under the small lid that covers the service tag
+1. Replace the old SSD by the new one, and screw the base cover back on.
 1. Boot again with the USB stick or DVD as before.
 1. Clone from the external drive to the 
