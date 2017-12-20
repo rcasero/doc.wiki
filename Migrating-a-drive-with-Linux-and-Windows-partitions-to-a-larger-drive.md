@@ -56,4 +56,4 @@ However, I got the laptop via the University, and work in Government research no
        sudo gparted
 1. Move and resize partitions around so that they absorb the newly available unallocated space. 
    * For example, let the partition order be: `Windows C:`, `Linux`, `New unallocated space`. Select the linux partition and move it e.g. 100 GB to the right. This will leave an extra 100 GB for Windows. Enlarge the linux partition to the right to take over the unallocated space. Then enlarge the Windows partition to take over the 100 GB of unallocated space. Finally, apply the changes.
-   * At this point, your boot system has broken, because the linux partition's starting point is no longer where the MBR/UEFI thinks it is.
+   * At this point, your boot system has broken, because the linux partition's starting point is no longer where the MBR/UEFI thinks it is. This is expected.
