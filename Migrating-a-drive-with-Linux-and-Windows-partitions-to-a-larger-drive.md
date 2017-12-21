@@ -74,6 +74,10 @@ See [Installing Ubuntu](https://github.com/rcasero/doc/wiki/Ubuntu-linux-on-Dell
 
 If you didn't [decrypt your Ubuntu home directory](https://web.archive.org/web/20141225023419/http://virtually-a-machine.blogspot.com/2010/08/howto-disable-ecryptfs.html) before you cloned your SSD to the external hard drive, now your data files are inaccessible (that's the whole point of an encrypted home directory, so that's expected).
 
+1. Install ecryptfs-utils
+
+       sudo apt install ecryptfs-utils
+
 Access-Your-Private-Data.desktop -> /usr/share/ecryptfs-utils/ecryptfs-mount-private.desktop
 README.txt -> /usr/share/ecryptfs-utils/ecryptfs-mount-private.txt
 .ecryptfs -> /home/.ecryptfs/rcasero/.ecryptfs
@@ -84,3 +88,7 @@ Instructions
 sudo rsync -ax '/media/rcasero/b5bfc76a-d3f9-4a1d-969f-b7c62bb14c62/usr/share/ecryptfs-utils' /usr/share/
 
 sudo rsync -ax '/media/rcasero/b5bfc76a-d3f9-4a1d-969f-b7c62bb14c62/home'/.ecryptfs /home/
+
+sudo rsync -ax '/media/rcasero/b5bfc76a-d3f9-4a1d-969f-b7c62bb14c62/home/rcasero/.ecryptfs' /home/rcasero/
+
+ecryptfs-mount-private
