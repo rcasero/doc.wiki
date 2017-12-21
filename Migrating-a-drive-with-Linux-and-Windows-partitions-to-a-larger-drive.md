@@ -91,4 +91,6 @@ sudo rsync -ax '/media/rcasero/b5bfc76a-d3f9-4a1d-969f-b7c62bb14c62/home'/.ecryp
 
 sudo rsync -ax '/media/rcasero/b5bfc76a-d3f9-4a1d-969f-b7c62bb14c62/home/rcasero/.ecryptfs' /home/rcasero/
 
+sudo rsync -ax '/media/rcasero/b5bfc76a-d3f9-4a1d-969f-b7c62bb14c62/home/rcasero/.Private' .
+
 ecryptfs-mount-private
