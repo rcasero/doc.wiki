@@ -24,6 +24,7 @@ However, I got the laptop via the University, and work in Government research no
 
 # Clone the old SSD to the new SSD
 
+1. [Decrypt your Ubuntu home directory](https://web.archive.org/web/20141225023419/http://virtually-a-machine.blogspot.com/2010/08/howto-disable-ecryptfs.html) if it's encrypted.
 1. [Create an Ubuntu install USB stick or DVD](https://tutorials.ubuntu.com/tutorial/try-ubuntu-before-you-install#0). 
    * I would definitely avoid 17.10, which has been released with serious bugs (e.g. [BIOS corruption in Lenovo laptops](https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1734147), but also random broken programs in my experience). Ubuntu 17.04 is more stable, but `gparted` doesn't e.g. finish resizing or partition repair operations. To me, for repartitioning, what works is Ubuntu 16.10.
 1. Boot the laptop with it (in the initial Dell boot screen, press F12 to go to the boot menu, where you can select booting from the USB stick or DVD).
@@ -57,3 +58,14 @@ However, I got the laptop via the University, and work in Government research no
 1. Move and resize partitions around so that they absorb the newly available unallocated space. 
    * For example, let the partition order be: `Windows C:`, `Linux`, `New unallocated space`. Select the linux partition and move it e.g. 100 GB to the right. This will leave an extra 100 GB for Windows. Enlarge the linux partition to the right to take over the unallocated space. Then enlarge the Windows partition to take over the 100 GB of unallocated space. Finally, apply the changes.
    * At this point, your boot system has broken, because the linux partition's starting point is no longer where the MBR/UEFI thinks it is. This is expected.
+
+# Reinstall Ubuntu
+
+Quite frankly, the easiest way to make things work again is to simply reinstall Ubuntu. The Ubuntu Live USB gives you several options, such as trying to preserve data files, wipe out the Ubuntu partition and reinstall from scratch, or wipe out the whole drive.
+
+You don't want to wipe out the whole drive if you are dual booting Windows, but you can wipe out the Ubuntu partition, and after a clean install, copy back 
+
+* your home directory files, as they will include both your data and configuration files
+* any extra software you put in `/opt`
+
+See [Installing Ubuntu](https://github.com/rcasero/doc/wiki/Ubuntu-linux-on-Dell-XPS-15-(9560)#installing-ubuntu) for details.
