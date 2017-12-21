@@ -24,9 +24,12 @@ However, I got the laptop via the University, and work in Government research no
 
 # Clone the old SSD to the new SSD
 
-1. [Decrypt your Ubuntu home directory](https://web.archive.org/web/20141225023419/http://virtually-a-machine.blogspot.com/2010/08/howto-disable-ecryptfs.html) if it's encrypted.
+1. You have a choice if your Ubuntu home directory is encrypted:
+   * [Decrypt your Ubuntu home directory](https://web.archive.org/web/20141225023419/http://virtually-a-machine.blogspot.com/2010/08/howto-disable-ecryptfs.html), so that later you will be able to recover your home files just by copying them over.
+   * Leave your home directory encrypted, but login (so that you can access the files), and make a copy of everything to a separate location. This wastes space, because you'll have two copies of your files, but it's the least trouble.
+   * Leave your home directory encrypted as it is. In the next section, we show how to incorporate the encrypted files into your new install. 
 1. [Create an Ubuntu install USB stick or DVD](https://tutorials.ubuntu.com/tutorial/try-ubuntu-before-you-install#0). 
-   * I would definitely avoid 17.10, which has been released with serious bugs (e.g. [BIOS corruption in Lenovo laptops](https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1734147), but also random broken programs in my experience). Ubuntu 17.04 is more stable, but `gparted` doesn't e.g. finish resizing or partition repair operations. To me, for repartitioning, what works is Ubuntu 16.10.
+   * I would definitely avoid 17.10, which has been released with serious bugs (e.g. [BIOS corruption in Lenovo laptops](https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1734147), but also random broken programs in my experience). Ubuntu 17.04 is more stable, but `gparted` doesn't e.g. finish resizing or partition repair operations. To me, for repartitioning, what works is Ubuntu 16.10, so you may want two Live USBs, use 16.10 for repartitioning, and 17.04 to install.
 1. Boot the laptop with it (in the initial Dell boot screen, press F12 to go to the boot menu, where you can select booting from the USB stick or DVD).
 1. Plug in an external drive that is at least as big as your SSD.
 1. Connect the laptop to the internet, using Wifi or an ethernet cable.
@@ -61,36 +64,55 @@ However, I got the laptop via the University, and work in Government research no
 
 # Reinstall Ubuntu
 
-Quite frankly, the easiest way to make things work again is to simply reinstall Ubuntu. The Ubuntu Live USB gives you several options, such as trying to preserve data files, wipe out the Ubuntu partition and reinstall from scratch, or wipe out the whole drive.
+Quite frankly, the easiest way to make things work again is to simply reinstall Ubuntu rather than copy system files over. The Ubuntu Live USB gives you several options, such as trying to preserve data files, wipe out the Ubuntu partition and reinstall from scratch, or wipe out the whole drive.
 
-You don't want to wipe out the whole drive if you are dual booting Windows, but you can wipe out the Ubuntu partition, and after a clean install, copy back 
+You don't want to wipe out the whole drive if you are dual booting Windows, but you can wipe out the Ubuntu partition, and after a clean install, copy back:
 
 * your home directory files, as they will include both your data and configuration files
 * any extra software you put in `/opt`
 
 See [Installing Ubuntu](https://github.com/rcasero/doc/wiki/Ubuntu-linux-on-Dell-XPS-15-(9560)#installing-ubuntu) for details.
 
-# If you forgot to decrypt your home directory before cloning the SSD
+**Note:** You want the same username and password you had before to avoid trouble with encrypted home directories.
+
+# Getting your personal files back
+
+## If you have a decrypted copy of your old `$HOME`
+
+1. Boot Ubuntu in the laptop from the new SSD.
+1. Plug in the external drive that has the copy of your old system.
+1. Change directory to the `home` directory in the external drive. This will be specific to the label in your particular external drive, e.g.
+
+       cd /media/rcasero/b5bfc76a-d3f9-4a1d-969f-b7c62bb14c62/home/
+1. Copy your old home directory over to the laptop
+
+       rsync -ax $USER /home/
+
+## If your home directory was encrypted in your old SSD
 
 If you didn't [decrypt your Ubuntu home directory](https://web.archive.org/web/20141225023419/http://virtually-a-machine.blogspot.com/2010/08/howto-disable-ecryptfs.html) before you cloned your SSD to the external hard drive, now your data files are inaccessible (that's the whole point of an encrypted home directory, so that's expected).
 
-1. Install ecryptfs-utils
+1. Boot Ubuntu in the laptop from the new SSD.
+1. Install `ecryptfs-utils`.
 
        sudo apt install ecryptfs-utils
+1. Plug in the external drive that has the copy of your old system.
+1. Change directory to the `/` root directory of the external drive. This will be specific to the label in your particular external drive, e.g.
 
-Access-Your-Private-Data.desktop -> /usr/share/ecryptfs-utils/ecryptfs-mount-private.desktop
-README.txt -> /usr/share/ecryptfs-utils/ecryptfs-mount-private.txt
-.ecryptfs -> /home/.ecryptfs/rcasero/.ecryptfs
-.Private -> /home/.ecryptfs/rcasero/.Private
+       cd /media/rcasero/b5bfc76a-d3f9-4a1d-969f-b7c62bb14c62
+1. Copy all the encryption-related files, preserving permissions and ownership
 
-Instructions
+       sudo rsync -ax share/ecryptfs-utils /usr/share/
+       sudo rsync -ax home/.ecryptfs ~/../
+       sudo rsync -ax home/$USER/.ecryptfs ~/
+       sudo rsync -ax home/$USER/.Private ~/
 
-sudo rsync -ax '/media/rcasero/b5bfc76a-d3f9-4a1d-969f-b7c62bb14c62/usr/share/ecryptfs-utils' /usr/share/
+At this point, if you reboot the machine, the next time you log into Ubuntu with your username and password (we assume you chose the same you had in the old SSD), your encrypted partition will mount automatically, and you will see those files in your `$HOME` directory transparently.
 
-sudo rsync -ax '/media/rcasero/b5bfc76a-d3f9-4a1d-969f-b7c62bb14c62/home'/.ecryptfs /home/
+1. You may want to create in `~/Desktop` the following symlinks. If the automatic mounting of the encrypted partition works, you won't see them, because `~/Desktop` will get replaced by the encrypted version. But if for some reason the decryption doesn't work, they can give you pointers to where to look for errors.
 
-sudo rsync -ax '/media/rcasero/b5bfc76a-d3f9-4a1d-969f-b7c62bb14c62/home/rcasero/.ecryptfs' /home/rcasero/
-
-sudo rsync -ax '/media/rcasero/b5bfc76a-d3f9-4a1d-969f-b7c62bb14c62/home/rcasero/.Private' .
-
-ecryptfs-mount-private
+       cd ~/Desktop
+       ln -s /usr/share/ecryptfs-utils/ecryptfs-mount-private.desktop Access-Your-Private-Data.desktop
+       ln -s /usr/share/ecryptfs-utils/ecryptfs-mount-private.txt README.txt
+       ln -s /home/.ecryptfs/$USER/.ecryptfs .ecryptfs
+       ln -s /home/.ecryptfs/rcasero/.Private .Private
