@@ -251,7 +251,7 @@ Now we are getting serious. This is the bit where we basically follow GreenAsh's
 1. Create the "raw disk", which is a file with a pointer to the actual Windows partitions. In the example above, Windows is using partitions 1-6.
 
        sudo VBoxManage internalcommands createrawvmdk \
-       -filename "/home/rcasero/VirtualBox_VMs/win10pro.vmdk" \
+       -filename "$HOME/VirtualBox_VMs/win10pro.vmdk" \
        -rawdisk /dev/nvme0n1 \
        -partitions 1,2,3,4,5,6
 
