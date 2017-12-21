@@ -112,13 +112,13 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 
 ## Installing Ubuntu
 
-1. Create a bootable USB stick with Ubuntu Live (currently 16.04 LTS). You can do it from [Windows](https://www.ubuntu.com/download/desktop/create-a-usb-stick-on-windows) or [Linux](https://www.ubuntu.com/download/desktop/create-a-usb-stick-on-ubuntu)
+1. Create a bootable USB stick with Ubuntu Live. Either 16.04 LTS, 16.10 or 17.04 seem safe (although for complex resizing of partitions, gparted from the 17.04 Live USB hangs up, whereas gparted from 16.10 works fine). 17.10 is a bloody buggy mess and should be avoided. You can do it from [Windows](https://www.ubuntu.com/download/desktop/create-a-usb-stick-on-windows) or [Linux](https://www.ubuntu.com/download/desktop/create-a-usb-stick-on-ubuntu)
 
 1. Boot the laptop with the USB stick (you need to press F12 while booting, and then select the USB stick from the BIOS menu)
 
 1. Launch Ubuntu Live with "Try Ubuntu without installing"
 
-1. Click on "Install Ubuntu 16.04.1 LTS" to start installation
+1. Click on "Install Ubuntu 16.04.1 LTS" or similar to start installation
 
 1. Select language (e.g. English)
 
@@ -132,11 +132,14 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 
 1. Now you'll see the partitions in your drive. Select the main one, that contains Windows, and reduce it to make space for Ubuntu. For example, I reduced the Windows space to 50 GB, and left the rest for Ubuntu.
 
-1. The [rest of the steps](https://www.ubuntu.com/download/desktop/install-ubuntu-desktop) (time zone, keyboard layout, login name and password) is straightforward, just complete them.
+1. The [rest of the steps](https://www.ubuntu.com/download/desktop/install-ubuntu-desktop) (time zone, keyboard layout, login name and password) is straightforward, just complete them.m
 
-1. After the system installs, you will have dual boot. Boot into Ubuntu, login and now you can upgrade to 16.10 (you don't have to, if you want to have LTS support, but I did).
+1. After the system installs, you will have dual boot. Boot into Ubuntu, login and there you go. 
+
+1. If you want to upgrade the system to a later version, you can run
 
        sudo do-release-upgrade
+   Both 16.10 and 17.04 seem safe, but 17.10 is a dangerous bloody mess that shouldn't have been released.
 
 ## Upgrading things
 
