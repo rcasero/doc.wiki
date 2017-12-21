@@ -145,9 +145,9 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 
 ### Graphics card driver
 
-By default, Ubuntu uses the noveau driver. You can switch to the nVidia driver by launching "Additional drivers" from the dash, waiting for GUI to search for proprietary drivers, and then clicking on the nVidia driver, or using the command line. For example, to install v375 of the nVidia driver,
+By default, Ubuntu uses the noveau driver. You can switch to the nVidia driver by launching "Additional drivers" from the dash, waiting for GUI to search for proprietary drivers, and then clicking on the nVidia driver, or using the command line. For example, to install v384 of the nVidia driver,
 
-    sudo apt-get install nvidia-375
+    sudo apt-get install nvidia-384
 
 This will ask you for permission to deactivate Safe Booting, as it's a third-party driver. You'll have to provide a password, the system will reboot, boot up into a configuration mode that will ask whether you want to deactivate Safe Booting, and ask for said password.
 
