@@ -6,7 +6,7 @@ I originally started with [Ubuntu 16.04 LTS](http://releases.ubuntu.com/16.04/).
 
 *Warning:* I recently upgraded Ubuntu to 17.10 (artful). Chrome will quite often freeze the whole machine, requiring a hard reset. Windows will no longer boot as a VirtualBox raw disk from linux· Python under conda got broken (2.7 and 3.6), and needed full removal of `~/.conda` and `/opt/miniconda*`, as well as reinstalling from scratch. Package `plymouth` seems to give random errors. If you want Ubuntu 17.10, I'd suggest you make a copy of your `~` directory and any programs on an external drive. Then, don't upgrade Ubuntu, but use a Live USB to reinstall Ubuntu from scratch, and copy back your `~`. My laptop is not in a usable state yet, due to the upgrade.
 
-At this point, I have 
+With Ubuntu 16.04 to 17.04 I got:
 * Ubuntu running
 * encrypted home directory in Ubuntu
 * encrypted Windows partition
