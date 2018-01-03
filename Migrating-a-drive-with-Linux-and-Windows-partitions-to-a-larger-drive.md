@@ -1,8 +1,6 @@
-**[This is a document in progress, it's not finished. If you start following the steps before I have figured out how everything works, you are just going to break your system.]**
-
 These notes describe replacing the solid-state drive (SSD) on my [Dell XPS 15 with Linux and Windows](https://github.com/rcasero/doc/wiki/Ubuntu-linux-on-Dell-XPS-15-(9560)) by a bigger one, but they could apply to other systems with a Windows/Linux dual boot, whether with a hard drive (HD) or SSD.
 
-**Use at your own risk!**
+**Disclaimer: These are my personal notes that I used for my own laptop. Following them may damage your system. Use at your own risk!**
 
 # What do we want to do?
 
