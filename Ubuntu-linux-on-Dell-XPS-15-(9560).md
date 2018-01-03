@@ -4,7 +4,7 @@ These are my notes to get Ubuntu working on a Dell XPS 15 (9560, early 2017).
 
 I originally started with [Ubuntu 16.04 LTS](http://releases.ubuntu.com/16.04/). Then I upgraded to [Ubuntu 16.10](http://releases.ubuntu.com/16.10/), and recently to [Ubuntu 17.04](http://releases.ubuntu.com/17.04/).
 
-*Warning:* I recently upgraded Ubuntu to 17.10 (artful). Chrome will quite often freeze the whole machine, requiring a hard reset. Windows will no longer boot as a VirtualBox raw disk from linux· Python under conda got broken (2.7 and 3.6), and needed full removal of `~/.conda` and `/opt/miniconda*`, as well as reinstalling from scratch. Package `plymouth` seems to give random errors. If you want Ubuntu 17.10, I'd suggest you make a copy of your `~` directory and any programs on an external drive. Then, don't upgrade Ubuntu, but use a Live USB to reinstall Ubuntu from scratch, and copy back your `~`. My laptop is not in a usable state yet, due to the upgrade.
+*Warning:* I recently upgraded Ubuntu to 17.10 (artful). Chrome will quite often freeze the whole machine, requiring a hard reset. Windows will no longer boot as a VirtualBox raw disk from linux. Python under conda got broken (2.7 and 3.6), and needed full removal of `~/.conda` and `/opt/miniconda*`, as well as reinstalling from scratch. Package `plymouth` seems to give random errors. If you want Ubuntu 17.10, I'd suggest you make a copy of your `~` directory and any programs on an external drive. Then, don't upgrade Ubuntu, but use a Live USB to reinstall Ubuntu from scratch, and copy back your `~`. My laptop took a lot of work to get back to work due to the upgrade.
 
 With Ubuntu 16.04 to 17.04 I got:
 * Ubuntu running
