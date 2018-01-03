@@ -252,7 +252,11 @@ Now we are getting serious. This is the bit where we basically follow GreenAsh's
        -filename "$HOME/VirtualBox_VMs/win10pro.vmdk" \
        -rawdisk /dev/nvme0n1 \
        -partitions 1,2,3,4,5,6
+   * **Note:** If this causes the machine to not boot and instead go to the `grub2` shell, you may need to allow access to the whole drive. This is very dangerous, because it will allow you to boot your Ubuntu host as a guest too, with both systems trying to access the same drive. If you do this, you need to make sure every time you boot your virtual machine, that you choose Windows.
 
+         sudo VBoxManage internalcommands createrawvmdk \
+         -filename "$HOME/VirtualBox_VMs/win10pro.vmdk" \
+         -rawdisk /dev/nvme0n1
 1. Change the owner and group of the pointer files, so that you can use them as a user and not superuser (otherwise, VirtualBox won't be able to use these files)
 
        sudo chown $USER:$USER VirtualBox_VMs/win10pro*
