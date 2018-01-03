@@ -122,7 +122,7 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 
 1. Select language (e.g. English)
 
-1. Select whether you want to connect to Wifi (in my case I couldn't, because it doesn't give you the option to enter the Wifi username)
+1. Select whether you want to connect to Wifi (in my case I couldn't, because it doesn't give you the option to enter the Wifi username, and our Wifi requires that)
 
 1. Select "Install third-party software for graphic and Wi-Fi hardware, Flash, MP3 and other media"
 
@@ -151,7 +151,7 @@ By default, Ubuntu uses the noveau driver. You can switch to the nVidia driver b
 
 This will ask you for permission to deactivate Safe Booting, as it's a third-party driver. You'll have to provide a password, the system will reboot, boot up into a configuration mode that will ask whether you want to deactivate Safe Booting, and ask for said password.
 
-To avoid corruption of the window manager after resuming from suspend, you need v381 of the driver. This is not in the regular repository of Ubuntu 17.04 at the time of this writing. To install the latest versions of the nVidia drivers, first you have to add the graphics team repositories
+To avoid corruption of the window manager after resuming from suspend, you need version 381 of the driver or later. This is not in the regular repository of Ubuntu 17.04 at the time of this writing. To install the latest versions of the nVidia drivers, first you have to add the graphics team repositories
 
     sudo add-apt-repository ppa:graphics-drivers/ppa
     sudo apt-get update
@@ -196,30 +196,30 @@ Basically, we are going to install VirtualBox in Ubuntu and follow GreenAsh's [R
 
 ### Prep work
 
-First, we want to install VirtualBox. Ubuntu provides a package `virtualbox` (5.1.6 at the time of this writing), but we want the latest version (5.1.18 at the time of this writing). For that, we are going to get the deb package `virtualbox-5.1` directly from the VirtualBox repository.
+First, we want to install VirtualBox and some related packages. 
 
-The reason is that the Guest Additions silently fail to work with the default Ubuntu 16.10 version, thus preventing us from resizing the Windows virtual machine to full resolution and full screen.
+* If you have version 5.1.18 or later in your Ubuntu repository, directly install that
 
-1. From the Ubuntu dash, "Software & Updates" -> "Other software" -> "Add". Following the [VirtualBox linux downloads instructions](https://www.virtualbox.org/wiki/Linux_Downloads), we add the deb source
+       sudo apt install virtualbox virtualbox-dkms virtualbox-ext-pack
+* If you have VirtualBox 5.1.6, the Guest Additions silently fail to work with the default Ubuntu 16.10 version, thus preventing us from resizing the Windows virtual machine to full resolution and full screen. In that case, you may want to install from the VirtualBox repository:
+  1. From the Ubuntu dash, "Software & Updates" -> "Other software" -> "Add". Following the [VirtualBox linux downloads instructions](https://www.virtualbox.org/wiki/Linux_Downloads), we add the deb source
 
-       deb http://download.virtualbox.org/virtualbox/debian yakkety contrib
+         deb http://download.virtualbox.org/virtualbox/debian yakkety contrib
+  1. Download and register the keys for the repository
 
-1. Download and register the keys for the repository
+         wget -q https://www.virtualbox.org/download/oracle_vbox_2016.asc -O- | sudo apt-key add -
+         wget -q https://www.virtualbox.org/download/oracle_vbox.asc -O- | sudo apt-key add -
+  1. Refresh the list of packages, and install the latest version of VirtualBox and the [Oracle VM VirtualBox Extension Pack](https://www.virtualbox.org/wiki/Downloads) so that we can mount USB 2.0 and 3.0 devices, and other extended functionality.
 
-       wget -q https://www.virtualbox.org/download/oracle_vbox_2016.asc -O- | sudo apt-key add -
-       wget -q https://www.virtualbox.org/download/oracle_vbox.asc -O- | sudo apt-key add -
+         sudo apt-get update
+         sudo apt-get install virtualbox-5.1 virtualbox-ext-pack
+  1. **Troubleshooting:** If you had `virtualbox` installed, and have replaced it by `virtualbox-5.1`, when you try to start an existing virtual machine, you are going to get an error message saying that the VirtualBox kernel modules don't match the VirtualBox version. All you have to do is [remove the old modules and rebuild them](http://askubuntu.com/a/873471)
 
-1. Refresh the list of packages, and install the latest version of VirtualBox and the [Oracle VM VirtualBox Extension Pack](https://www.virtualbox.org/wiki/Downloads) so that we can mount USB 2.0 and 3.0 devices, and other extended functionality.
+         sudo rmmod vboxnetadp vboxnetflt vboxpci vboxdrv
+         sudo /sbin/rcvboxdrv setup
+  1. Because `virtualbox-ext-pack` is the extension pack of the older 5.1.6 VirtualBox, when you launch VirtualBox, you may be asked whether you want to upgrade the Extension pack to 5.1.18. If so, accept and follow the upgrade process.
 
-       sudo apt-get update
-       sudo apt-get install virtualbox-5.1 virtualbox-ext-pack
-
-1. **Troubleshooting:** If you had `virtualbox` installed, and have replaced it by `virtualbox-5.1`, when you try to start an existing virtual machine, you are going to get an error message saying that the VirtualBox kernel modules don't match the VirtualBox version. All you have to do is [remove the old modules and rebuild them](http://askubuntu.com/a/873471)
-
-       sudo rmmod vboxnetadp vboxnetflt vboxpci vboxdrv
-       sudo /sbin/rcvboxdrv setup
-
-1. Because `virtualbox-ext-pack` is the extension pack of the older 5.1.6 VirtualBox, when you launch VirtualBox, you may be asked whether you want to upgrade the Extension pack to 5.1.18. If so, accept and follow the upgrade process.
+Either way, now you have to configure your system to work with VirtualBox
 
 1. Add yourself as a VirtualBox user and to the `disk` group by running on a terminal
 
@@ -227,8 +227,6 @@ The reason is that the Guest Additions silently fail to work with the default Ub
        sudo adduser $USER disk
 
 1. Log out of Ubuntu and log in again for the changes to take effect.
-
-Now, some basic set up to prepare VirtualBox.
 
 1. Reboot, and press F12 during the Dell logo to enter the BIOS configuration.
 
