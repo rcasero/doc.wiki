@@ -182,7 +182,7 @@ After updating Windows, or installing a program, you may lose the dual boot (i.e
 
     sudo grub-install
 
-This will recover the dual boot.
+This will recover the dual boot. Alternatively, you can boot into the BIOS, and select the boot order as Ubuntu first, Windows second.
 
 ## Run your native Windows 10 Pro install as guest on VirtualBox with Ubuntu as host
 
