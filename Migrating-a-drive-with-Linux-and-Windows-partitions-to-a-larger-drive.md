@@ -47,7 +47,7 @@ However, I got the laptop via the University, and work in Government research no
 1. Boot again with the USB stick or DVD as before.
 1. Clone from the external drive to the new SSD
 
-       sudo bash -c 'pv </dev/sd  >/dev/nvme0n1'
+       sudo bash -c 'pv </dev/sdb  >/dev/nvme0n1'
    This took 2 h for me.
 
 # Resize partitions
