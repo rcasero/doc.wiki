@@ -112,11 +112,14 @@ Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 
 ## Installing Ubuntu
 
-1. Create a bootable USB stick with Ubuntu Live. Either 16.04 LTS, 16.10 or 17.04 seem safe (although for complex resizing of partitions, gparted from the 17.04 Live USB hangs up, whereas gparted from 16.10 works fine). 17.10 is a bloody buggy mess and should be avoided. You can do it from [Windows](https://www.ubuntu.com/download/desktop/create-a-usb-stick-on-windows) or [Linux](https://www.ubuntu.com/download/desktop/create-a-usb-stick-on-ubuntu)
+1. Create a bootable USB stick with Ubuntu Live. Either 16.04 LTS, 16.10 or 17.04 seem safe (although for complex resizing of partitions, gparted from the 17.04 Live USB hangs up, whereas gparted from 16.10 works fine). 17.10 used to corrupt the BIOS of Lenovo laptops, and I had serious issues when upgrading to it on my laptop, but it worked fine for a clean reinstall on my workstation. Presumably, a clean reinstall should also work on my laptop.
+
+    You can create the bootable USB stick from [Windows](https://www.ubuntu.com/download/desktop/create-a-usb-stick-on-windows) or [Linux](https://www.ubuntu.com/download/desktop/create-a-usb-stick-on-ubuntu)
 
 1. Boot the laptop with the USB stick (you need to press F12 while booting, and then select the USB stick from the BIOS menu)
 
 1. Launch Ubuntu Live with "Try Ubuntu without installing"
+ * **Note:** Ubuntu Live freezes on the Dell XPS 15 in several versions. As pointed out by [Milan P. Antonovic](https://github.com/mantonovic), you can solve this by [adding `nouveau.modeset=0` to the boot options](https://github.com/rcasero/doc/issues/6).
 
 1. Click on "Install Ubuntu 16.04.1 LTS" or similar to start installation
 
