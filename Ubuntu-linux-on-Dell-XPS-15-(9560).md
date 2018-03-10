@@ -1,4 +1,4 @@
-**DISCLAIMER: These are my personal notes for experiments with my own laptop. These instructions could cause data loss, damage to your system, or even your system becoming unusable. Use at your own risk.**
+**DISCLAIMER: These are my personal notes for experiments with my own laptop. These instructions could cause data loss, damage to your system, or result in your system becoming unusable. Use at your own risk.**
 
 These are my notes to get Ubuntu working on a Dell XPS 15 (9560, early 2017). 
 
