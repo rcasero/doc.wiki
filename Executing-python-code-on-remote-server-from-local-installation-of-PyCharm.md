@@ -2,7 +2,7 @@
 
 Erik Hallström wrote a post (["Work remotely with PyCharm, TensorFlow and SSH"](https://medium.com/@erikhallstrm/work-remotely-with-pycharm-tensorflow-and-ssh-c60564be862d)) about this in Nov 2016.
 
-This document is a small update on some aspects of that post, as well as explaining how to create a tunnel if the server is behind another server. 
+This document is a small update on some aspects of that post, as well as explaining how to create a tunnel if the GPU server is behind another server. 
 
 *Note:* I'm going to explain what to do in the following particular cases, although I think it'd be easy to adapt my instructions to other cases: 
  * Ubuntu Linux locally, and some form of Linux in the servers.
