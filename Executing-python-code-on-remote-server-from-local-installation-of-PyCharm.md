@@ -88,14 +88,14 @@ This will create a local directory in the server with the remote interpreter tha
 
 5. Select "SSH Interpreter", "New server configuration": "Host" = `localhost`, "Port" = 5000, "Username" = `person`. Click Next.
 
-6. For Authentication, you can enter your `login_server` password (tick "Save password"), or set up a Key pair as described by Hallström](https://medium.com/@erikhallstrm/work-remotely-with-pycharm-tensorflow-and-ssh-c60564be862d). (I did the former). Click next.
+6. For Authentication, you can enter your `login_server` password (tick "Save password"), or [set up a Key pair as described by Hallström](https://medium.com/@erikhallstrm/work-remotely-with-pycharm-tensorflow-and-ssh-c60564be862d). (I did the former). Click next.
 
 7. If the ssh tunnel is up and running, and your username and password are correct, now you'll be connected to `gpu_server` via `localhost`. As interpreter, choose the python binary you previously set up in the server, e.g. `~/.conda/envs/myenv/bin/python`.
 
-8. As "Sync folders", choose as destination a directory that you can easily check, e.g. `~/Software/myproject`, and tick the box "Automatically upload project files to the server". You don't need to worry about the code in `~/Software/myproject`, because any changes you make in your project in the local machine, will be transferred automatically.
+8. In "Sync folders", choose as destination a directory that you can easily check, e.g. `~/Software/myproject`, and tick the box "Automatically upload project files to the server". You don't need to worry about the code in `~/Software/myproject`, because any changes you make to your project in the local machine will be transferred automatically to the server.
 
 9. Click Finish.
 
-At this point, your local PyCharm project is configured so that when you run a python script, or run some code on the Python Console, instead of using your local CPU/GPU, it is executed remotely in `gpu_server`.
+At this point, your local PyCharm project is configured with a remote interpreter. That is, when you run a python script, or run some code on the Python Console of your local PyCharm install, instead of using your local CPU/GPU, the code is executed remotely in `gpu_server`.
 
 Of course, you can set up an additional Python Interpreter on your local machine, so that you can also work when you are not online or have no access to the servers.
