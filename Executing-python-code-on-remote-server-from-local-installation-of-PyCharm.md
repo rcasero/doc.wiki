@@ -139,7 +139,7 @@ RuntimeError: Invalid DISPLAY variable
 The reason is that when PyCharm creates the ssh connection to the remote interpreter, it uses something like
 
 ```bash
-ssh://rcasero@localhost:5000/home/rcasero/.conda/envs/myenv/bin/python -u /gpfs0/home/rcasero/.pycharm_helpers/pydev/pydevconsole.py 0 0
+ssh://rcasero@localhost:5000/home/rcasero/.conda/envs/myenv/bin/python -u /home/rcasero/.pycharm_helpers/pydev/pydevconsole.py 0 0
 ```
 
 without the `-X` option that exports the `DISPLAY` variable from the server. You can find out the value of the `DISPLAY` variable by connecting with ssh to the `gpu_server`, and running
