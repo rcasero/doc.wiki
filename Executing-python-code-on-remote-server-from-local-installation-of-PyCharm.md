@@ -19,19 +19,19 @@ In the instructions below, I'm going to use the notation:
 ## Installing PyCharm
 
 1. Buy the professional version of PyCharm, or [download the trial version for free](https://www.jetbrains.com/pycharm/download). If your machine has the program `snap` installed, you can do this with
-```
+```bash
 sudo snap install pycharm-professional --classic
 ```
 
 2. If you don't have `snap`, download the tarball e.g. `pycharm-professional-2018.1.4.tar.gz` to some local directory, e.g. `~/Software`, and untar it
-```
+```bash
 tar xvzf pycharm-professional-2018.1.4.tar.gz
 ```
 
 3. You need to install PyCharm both in your local machine (e.g. laptop), and in the server where you want to run your code. If the server doesn't have a browser, you can copy the tarball from your local machine to the server using `scp`.
 
 4. Run PyCharm in both the local machine and the server, so that configuration files are created. If you installed PyCharm with `snap`, you can launch `pycharm-professional` from the command line. If you installed it with the tarball,
-```
+```bash
 cd Software/pycharm-2018.1.4/bin/
 ./pycharm.sh
 ```
@@ -41,11 +41,13 @@ cd Software/pycharm-2018.1.4/bin/
 Because `gpu_server` is behind `login_server`, and PyCharm doesn't let you specify jumps from server to server, we need to set up an ssh tunnel, that transparently sends traffic from your local machine to `gpu_server` via `login_server`.
 
 1. Open a terminal on your local machine, and run (don't kill the terminal or the tunnel will die!)
-```
-ssh -fN -L 5000:gpu_server:22 person@login_server.com
+```bash
+ssh -N -L 5000:gpu_server:22 person@login_server.com
 ```
 
-This will start a background process that directs the traffic sent to port 5000 of `localhost` to port 22 (default ssh port) of `gpu_server` via your credentials in `login_server`. You don't need to worry about the password now.
+This will start a foreground process that directs the traffic sent to port 5000 of `localhost` to port 22 (default ssh port) of `gpu_server` via your credentials in `login_server`. You don't need to worry about the password now.
+
+You can make it a background process instead by adding option `-f` to the `ssh` command above.
 
 The local port doesn't need to be 5000, it can be any other high enough number, but you'll need to remember it when you later set up the remote interpreter in PyCharm.
 
@@ -54,18 +56,18 @@ The local port doesn't need to be 5000, it can be any other high enough number, 
 You don't need to install your project in the server (that'll be done automatically), but you need to install the python dependencies (e.g. `numpy`, `keras`, `tensorflow-gpu`, etc) that will be needed by your project.
 
 1. Login onto the `gpu_server`. We are assuming that you cannot get to it directly.
-```
+```bash
 ssh -XC person@login_server.com
 ssh -XC person@gpu_server
 ```
 
 2. [Create a conda environment for your project](https://conda.io/docs/user-guide/tasks/manage-environments.html#creating-an-environment-with-commands). Here I assume that the server administrator has made `conda` available, e.g. by installing [Miniconda](https://conda.io/miniconda.html) on the server. Alternatively, some other environment manager may be available, e.g. `pyenv`, or maybe you can install python packages directly without a local environment. Check with your server administrator.
-```
+```bash
 conda create -n myenv python=3.6
 ```
 
 3. Activate the local environment, and install the python packages your project depends on (note that conda allows to install packages either with `conda` or `pip`), e.g.
-```
+```bash
 source activate myenv
 pip install keras tensorflow-gpu
 conda install -y cudnn h5py
@@ -76,7 +78,7 @@ This will create a local directory in the server with the remote interpreter tha
 * the python binary in `~/.conda/envs/myenv/bin/python`
 * the python packages in `~/.conda/envs/myenv/lib/python3.6/site-packages/`
 
-## Configuring local PyCharm to execute code remotely
+## Configuring local PyCharm to execute code on the remote server
 
 1. Back in your local machine, launch PyCharm Professional (as of this writing, v2018.1.4).
 
@@ -99,3 +101,60 @@ This will create a local directory in the server with the remote interpreter tha
 At this point, your local PyCharm project is configured with a remote interpreter. That is, when you run a python script, or run some code on the Python Console of your local PyCharm install, instead of using your local CPU/GPU, the code is executed remotely in `gpu_server`.
 
 Of course, you can set up an additional Python Interpreter on your local machine, so that you can also work when you are not online or have no access to the servers.
+
+## Configuring local PyCharm to display plots while running on the remote server
+
+If you try to plot a figure while running a remote interpreter, e.g.
+
+```python
+import matplotlib.pyplot as plt
+plt.clf()
+plt.imshow(im)
+```
+
+PyCharm will return an error like this
+
+```
+Traceback (most recent call last):
+  File "<input>", line 108, in <module>
+  File "/home/rcasero/.conda/envs/myenv/lib/python3.6/site-packages/matplotlib/pyplot.py", line 686, in clf
+    gcf().clf()
+  File "/home/rcasero/.conda/envs/myenv/lib/python3.6/site-packages/matplotlib/pyplot.py", line 601, in gcf
+    return figure()
+  File "/home/rcasero/.conda/envs/myenv/lib/python3.6/site-packages/matplotlib/pyplot.py", line 548, in figure
+    **kwargs)
+  File "/home/rcasero/.conda/envs/myenv/lib/python3.6/site-packages/matplotlib/backend_bases.py", line 161, in new_figure_manager
+    return cls.new_figure_manager_given_figure(num, fig)
+  File "/home/rcasero/.conda/envs/myenv/lib/python3.6/site-packages/matplotlib/backend_bases.py", line 167, in new_figure_manager_given_figure
+    canvas = cls.FigureCanvas(figure)
+  File "/home/rcasero/.conda/envs/myenv/lib/python3.6/site-packages/matplotlib/backends/backend_qt5agg.py", line 24, in __init__
+    super(FigureCanvasQTAgg, self).__init__(figure=figure)
+  File "/home/rcasero/.conda/envs/myenv/lib/python3.6/site-packages/matplotlib/backends/backend_qt5.py", line 234, in __init__
+    _create_qApp()
+  File "/home/rcasero/.conda/envs/myenv/lib/python3.6/site-packages/matplotlib/backends/backend_qt5.py", line 125, in _create_qApp
+    raise RuntimeError('Invalid DISPLAY variable')
+RuntimeError: Invalid DISPLAY variable
+```
+
+The reason is that when PyCharm creates the ssh connection to the remote interpreter, it uses something like
+
+```bash
+ssh://rcasero@localhost:5000/home/rcasero/.conda/envs/myenv/bin/python -u /gpfs0/home/rcasero/.pycharm_helpers/pydev/pydevconsole.py 0 0
+```
+
+without the `-X` option that exports the `DISPLAY` variable from the server. You can find out the value of the `DISPLAY` variable by connecting with ssh to the `gpu_server`, and running
+
+```bash
+echo $DISPLAY
+localhost:11.0
+```
+
+To solve this error there are two options:
+
+* **Option 1:** Include code like this in your local python script before you import matplotlib
+```python
+import os
+os.environ['DISPLAY'] = 'localhost:11.0'
+```
+
+* **Option 2:** In PyCharm, go to File -> Settings -> Build, Execution, Deployment -> Console -> Python Console, click on "Environment variables" and add a new entry with "Name" = "DISPLAY" and "Value" = "localhost:11.0".
