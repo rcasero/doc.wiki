@@ -149,6 +149,14 @@ echo $DISPLAY
 localhost:11.0
 ```
 
+The problem is not the matplotlib backend, and it's fine to have e.g.
+
+```python
+import matplotlib.pyplot as plt
+plt.get_backend()
+'Qt5Agg'
+```
+
 To solve this error there are two options:
 
 * **Option 1:** Include code like this in your local python script before you import matplotlib
