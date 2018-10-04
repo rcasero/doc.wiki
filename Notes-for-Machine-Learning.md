@@ -12,4 +12,10 @@
 >
 > In the last case, binary cross-entropy should be used and targets should be encoded as one-hot vectors. Each output neuron (or unit) is considered as a separate random binary variable, and the loss for the entire vector of outputs is the product of the loss of single binary variables. Therefore it is the product of binary cross-entropy for each single output unit.
 >
-> binary cross-entropy is defined as such: binary cross-entropy and categorical cross-entropy is defined as such: categorical cross-entropy
+> Binary cross-entropy is defined as: 
+>
+> ![binary cross-entropy formula](https://i.stack.imgur.com/Qb9x9.png) 
+>
+> and categorical cross-entropy is defined as: 
+>
+> ![categorical cross-entropy formula](https://i.stack.imgur.com/g0b6Y.png)
