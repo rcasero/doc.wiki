@@ -64,7 +64,7 @@ Go to your local keras source directory, presumably with the changes you have ma
 cd ~/Software/keras_patch
 ```
 
-Try to install the tests.
+Try to install your patched keras.
 
 ```bash
 pip install -e .[tests]
@@ -85,7 +85,7 @@ your keras fork is out of sync with the current keras dependencies, which you in
 pip install keras_preprocessing==1.0.1
 ```
 
-After that, you can try to install the tests again,
+After that, you can try to install your patch again
 
 ```bash
 pip install -e .[tests]
