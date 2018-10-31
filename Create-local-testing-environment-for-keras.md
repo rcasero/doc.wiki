@@ -170,7 +170,7 @@ elif [[ "$TEST_MODE" == "DOC" ]]; then
   PYTHONPATH=$PWD:$PYTHONPATH py.test tests/test_documentation.py;
 else
   PYTHONPATH=$PWD:$PYTHONPATH py.test tests/ --ignore=tests/integration_tests --ignore=tests/test_documentation.py --ignore=tests/keras/legacy/layers_test.py --cov-config .coveragerc --cov=keras tests/;
-fi
+fi > test.log
 ```
 
 # Some issues with the keras docker in Ubuntu
