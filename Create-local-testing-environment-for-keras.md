@@ -36,6 +36,12 @@ Activate the environment
 source activate keras-test
 ```
 
+Select the backend you want to run tests for
+
+```bash
+export KERAS_BACKEND=tensorflow
+```
+
 Install some more python packages
 
 ```bash
@@ -105,8 +111,15 @@ conda install pydot graphviz
 Exclude the backends you are not going to test for, e.g.
 
 ```bash
-echo '    keras/backend/theano_backend.py' >> .coveragerc
-echo '    keras/backend/cntk_backend.py' >> .coveragerc
+if [[ "$KERAS_BACKEND" != "tensorflow" ]]; then
+  echo '    keras/backend/tensorflow_backend.py' >> .coveragerc;
+fi
+if [[ "$KERAS_BACKEND" != "theano" ]]; then
+  echo '    keras/backend/theano_backend.py' >> .coveragerc;
+fi
+if [[ "$KERAS_BACKEND" != "cntk" ]]; then
+  echo '    keras/backend/cntk_backend.py' >> .coveragerc;
+fi
 ```
 
 Detect whether core files are changed or not
@@ -128,6 +141,36 @@ wget http://cntk.ai/PythonWheel/ForKeras/depends/openmpi_1.10-3.zip
 unzip ./openmpi_1.10-3.zip
 sudo dpkg -i openmpi_1.10-3.deb
 popd
+```
+
+# Run tests
+
+Make sure you have selected the backend
+
+```bash
+export KERAS_BACKEND=tensorflow
+```
+
+Run the keras tests (we assume that you are in the local environment with `source activate keras-test`)
+
+```bash
+export MKL_THREADING_LAYER="GNU"
+# run keras backend init to initialize backend config
+python -c "import keras.backend"
+# create dataset directory to avoid concurrent directory creation at runtime
+mkdir ~/.keras/datasets
+# set up keras backend
+sed -i -e 's/"backend":[[:space:]]*"[^"]*/"backend":\ "'$KERAS_BACKEND'/g' ~/.keras/keras.json
+echo -e "Running tests with the following config:\n$(cat ~/.keras/keras.json)"
+if [[ "$TEST_MODE" == "INTEGRATION_TESTS" ]]; then
+  PYTHONPATH=$PWD:$PYTHONPATH py.test tests/integration_tests;
+elif [[ "$TEST_MODE" == "PEP8" ]]; then
+  PYTHONPATH=$PWD:$PYTHONPATH py.test --pep8 -m pep8 -n0;
+elif [[ "$TEST_MODE" == "DOC" ]]; then
+  PYTHONPATH=$PWD:$PYTHONPATH py.test tests/test_documentation.py;
+else
+  PYTHONPATH=$PWD:$PYTHONPATH py.test tests/ --ignore=tests/integration_tests --ignore=tests/test_documentation.py --ignore=tests/keras/legacy/layers_test.py --cov-config .coveragerc --cov=keras tests/;
+fi
 ```
 
 # Some issues with the keras docker in Ubuntu
