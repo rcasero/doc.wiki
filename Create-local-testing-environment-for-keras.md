@@ -2,9 +2,9 @@
 
 # Introduction
 
-Keras uses Travis to automatically run test units on pull requests. You can create a keras docker, but it requires [`nvidia-docker`](https://github.com/NVIDIA/nvidia-docker), that in Ubuntu can only be installed in Long Term Support (LTS) versions. (I have made a note at the end of this page for other issues with the keras docker in Ubuntu)
+Keras uses Travis to automatically run test units on pull requests. You can create a [keras docker](https://github.com/keras-team/keras/tree/master/docker) to test locally, but if for some reason that's not an option, here are my notes to create a simple local testing environment for keras. (I have made a note at the end of this page for some issues I found to run the keras docker in Ubuntu).
 
-Thus, for that reason or another reason, you may want to create a simple local testing environment for keras. Here are my notes to create the testing environment.
+**Note:** This local environment doesn't pass all the keras tests. For proper testing, you need the keras docker. This is just a hack that can be useful if you want to run a specific new test, e.g. for a pull request you are debugging.
 
 Travis testing is configured via the file `.travis.yml` in the [keras github repository](https://github.com/keras-team/keras).
 
