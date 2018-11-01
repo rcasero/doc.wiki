@@ -136,9 +136,9 @@ for entry in `git diff --name-only HEAD~1`; do if [[ "$entry" == "keras/applicat
 Install open mpi
 
 ```bash
-rm -rf ~/mpi
-mkdir ~/mpi
-pushd ~/mpi
+rm -rf ~/Software/mpi
+mkdir ~/Software/mpi
+pushd ~/Software/mpi
 wget http://cntk.ai/PythonWheel/ForKeras/depends/openmpi_1.10-3.zip
 unzip ./openmpi_1.10-3.zip
 sudo dpkg -i openmpi_1.10-3.deb
