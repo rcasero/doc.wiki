@@ -1,8 +1,6 @@
-# **Warning!!! This page is under construction, and it's not working yet.**
-
 # Introduction
 
-Keras uses Travis to automatically run test units on pull requests. You can create a [keras docker](https://github.com/keras-team/keras/tree/master/docker) to test locally, but if for some reason that's not an option, here are my notes to create a simple local testing environment for keras. (I have made a note at the end of this page for some issues I found to run the keras docker in Ubuntu).
+Keras uses Travis to automatically run test units on pull requests. You should create a [keras docker](https://github.com/keras-team/keras/tree/master/docker) to test locally, but if for some reason that's not an option, here are my notes to create a simple local testing environment for keras. (I have made a note at the end of this page for some issues I found to run the keras docker in Ubuntu).
 
 **Note:** This local environment doesn't pass all the keras tests. For proper testing, you need the keras docker. This is just a hack that can be useful if you want to run a specific new test, e.g. for a pull request you are debugging.
 
