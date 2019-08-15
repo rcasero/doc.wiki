@@ -208,7 +208,7 @@ First, we want to install VirtualBox and some related packages.
 * If you have VirtualBox 5.1.6, the Guest Additions silently fail to work with the default Ubuntu 16.10 version, thus preventing us from resizing the Windows virtual machine to full resolution and full screen. In that case, you may want to install from the VirtualBox repository:
   1. From the Ubuntu dash, "Software & Updates" -> "Other software" -> "Add". Following the [VirtualBox linux downloads instructions](https://www.virtualbox.org/wiki/Linux_Downloads), we add the deb source
 
-         deb http://download.virtualbox.org/virtualbox/debian yakkety contrib
+         deb [arch=amd64] http://download.virtualbox.org/virtualbox/debian yakkety contrib
   1. Download and register the keys for the repository
 
          wget -q https://www.virtualbox.org/download/oracle_vbox_2016.asc -O- | sudo apt-key add -
