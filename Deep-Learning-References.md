@@ -6,6 +6,11 @@
 
 [[images/lecun1989_cnn_architecture.png]]
 
+## Faster R-CNN
+
+* S. Ren, K. He, R. Girshick, J. Sun. _Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks_, Procs. of the 28th International Conference on Neural Information Processing Systems (NIPS'15), 1:91-99, 2015. [Conference paper](https://papers.nips.cc/paper/5638-faster-r-cnn-towards-real-time-object-detection-with-region-proposal-networks), [arXiv:1506.01497](https://arxiv.org/abs/1506.01497).
+* IEEE Transactions on Pattern Analysis and Machine Intelligence, 39(6), 2017. DOI: [10.1109/TPAMI.2016.2577031](https://doi.org/10.1109/TPAMI.2016.2577031).
+
 ## Mask R-CNN
 
 * K. He, G. Gkioxari, P. Dollár, R. Girshick. _Mask R-CNN_, [arXiv:1703.06870](https://arxiv.org/abs/1703.06870), 2017.
