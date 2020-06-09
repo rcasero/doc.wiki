@@ -6,6 +6,9 @@
 
 [[images/lecun1989_cnn_architecture.png]]
 
+## Transformer network
+
+* A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, L. Kaiser, I. Polosukhin. _Attention is all you need_, 31st Conference on Neural Information Processing Systems (NIPS 2017), 2017. [arXiv:1706.03762](https://arxiv.org/abs/1706.03762).
 
 ## DETR network
 
