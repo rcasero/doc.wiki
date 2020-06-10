@@ -26,9 +26,9 @@
 ## DETR network
 
 * N. Carion, F. Massa, G. Synnaeve, N. Usunier, A. Kirillov and S. Zagoruyko. _End-to-End Object Detection with Transformers_. [arXiv:2005.12872](https://arxiv.org/abs/2005.12872), 2020.
-* DETR network: In object detection, replace anchor boxes + proposals + Non Maximum Suppression by a transformer that regresses a fixed number of boxes and classifies the object inside each box. One important class is "empty", for empty boxes.
+* DETR network: In object detection, replace anchor boxes + proposals + Non Maximum Suppression by a Transformer that regresses a fixed number of boxes and classifies the object inside each box. One important class is "empty", for empty boxes.
 * Comparable results to Faster R-CNN, but fewer FLOPS and number of parameters.
-* Extended with panoptic segmentation box for instance segmentation of object within each box.
+* Extended with panoptic segmentation head for instance segmentation of object within each box.
 
 [[images/carion2020_detr.png]]
 [[images/carion2020_detr_segmentation.png]]
