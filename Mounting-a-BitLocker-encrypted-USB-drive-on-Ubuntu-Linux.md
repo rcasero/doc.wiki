@@ -53,7 +53,7 @@ Cons:
     source ~/.bashrc
     ```
 1. Now you can mount the encrypted external drive with (first password is your `sudo` password, and it won't be requested if you have used `sudo` recently; second password is your BitLocker encryption password)
-    ```bash
+    ```
     mount-mydrive
     [sudo] password for $USERNAME: 
     Enter the user password: 
